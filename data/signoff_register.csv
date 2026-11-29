@@ -1,0 +1,28 @@
+evidence_id,compound,target,gene_symbol,relationship_type,direction,study_type,pmid,verified_by,verification_date,ft_curation_tier,signoff_note
+1,Beta-amyrin,CB1,CNR1,mechanism,confirms,in_vivo_animal,21620566,agent pass (primary source read),2026-08-22,,
+2,Beta-amyrin,CB1,CNR1,mechanism,confirms,in_vitro,29501766,agent pass,2026-08-22,,
+3,Beta-amyrin,CB1,CNR1,mechanism,refutes,in_vitro,22646533,agent pass (primary source read),2026-08-22,,
+4,Afzelin (kaempferol 3-O-alpha-L-rhamnoside),NF-kB,NFKB1,bioactivity,confirms,in_vitro,26475120,agent pass,2026-08-22,,
+5,Beta-amyrin,,,origin_isolation,confirms,primary_isolation,,curation pass,2026-08-22,,
+6,Afzelin (kaempferol 3-O-alpha-L-rhamnoside),,,origin_isolation,confirms,primary_isolation,,curation pass,2026-08-22,,
+908,"4,5,7-trihydroxyflavone Apigenin",Cytochrome P450 1B1,CYP1B1,bioactivity,inhibitor,in_vitro,16271822,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+909,kaempferol,Cytochrome P450 1B1,CYP1B1,bioactivity,inhibitor,in_vitro,16271822,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+910,(-)-Epicatechin,Arginase,,bioactivity,inhibitor,in_vitro|in_vivo|computational,29126791,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+913,3-caffeoylquinic acid (chlorogenic acid),Aldo-keto reductase family 1 member B1,AKR1B1,bioactivity,inhibitor,in_vitro|computational,39396466,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+915,Chicoric acid,HIV-1 integrase,,bioactivity,inhibitor,in_vitro|in_vivo,15302207,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+916,Biochanin,Monoamine oxidase B,,bioactivity,inhibitor,in_vitro,28069007,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+917,Dihydrocapsaicin,Transient receptor potential cation channel subfamily V member 1,Trpv1,bioactivity,agonist,in_vivo,20932337,David Adeyinka,2026-09-17,primary_confirmed,FINDING_RELABEL: 'receptor agonist' -> TRPV1-agonist-mediated hypothermia in vivo (physiological effect)
+918,Akuammicinea,Opioid receptor,,bioactivity,agonist,ex_vivo,9683021,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+919,beta-Eudesmol,Vascular endothelial growth factor,,bioactivity,inhibitor,in_vivo,33493664,David Adeyinka,2026-09-17,primary_confirmed,TARGET_RELABEL: no TRPA1 row existed to drop; recorded demonstrated VEGFA/VEGFR2 downregulation mechanism
+1129,Butein,Aldo-keto reductase family 1 member B1,Akr1b1,bioactivity,,literature,18670102,David Adeyinka,2026-09-17,primary_confirmed,"PROMOTED_ANCHOR: potent AKR1B1 inhibitor (IC50 0.7 uM, 2.6x epalrestat) — signed off by David Adeyinka | CONFIRMED_CLEAN"
+1131,Isoliquiritigenin,Aldo-keto reductase family 1 member B1,Akr1b1,bioactivity,,literature,2118267,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+1132,Naringenin,Aromatase,CYP19A1,bioactivity,,literature,33782546,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+1133,Tannic acid,Plasminogen activator inhibitor 1,SERPINE1,bioactivity,inhibitor,literature,26363229,David Adeyinka,2026-09-17,primary_confirmed,"PROMOTED_SPECIFIC: vague (related) replaced with SERPINE1 antiviral finding (Chinchilla, PMID 26363229) | CONFIRMED_CLEAN"
+1134,palmatine,Acetylcholinesterase,ache,bioactivity,,literature,32583771,David Adeyinka,2026-11-29,primary_confirmed,RETROSPECTIVE_SIGNOFF 2026-11-29: recorded on written instruction of 2026-11-29. Row was already traced to a primary source by the pipeline (ft_curation_tier='primary_confirmed'); the human sign-off was not captured at the time and is recorded here after the fact.
+1135,amentoflavone,Nonstructural protein 5,,bioactivity,,literature,23929244,David Adeyinka,2026-09-17,primary_confirmed,YEAR_CORRECTED_2014; no distinct 2012 primary located in PubMed — 23929244 is itself a valid 2014 primary DENV-NS5 RdRp assay
+1136,(+)-Catechin,Arginase,,bioactivity,,literature,25183137,David Adeyinka,2026-09-17,primary_confirmed,"SUPERSEDES_911 2026-11-29: this signed (+)-catechin arginase row supersedes ev911, which attached the same finding to the racemate. Signed off by David Adeyinka."
+1137,Luteolin,Xanthine dehydrogenase/oxidase,XDH,bioactivity,,literature,23993547,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+1138,Piperine,Amine oxidase [flavin-containing] B,Maob,bioactivity,,literature,40578941,David Adeyinka,2026-11-29,primary_confirmed,RETROSPECTIVE_SIGNOFF 2026-11-29: recorded on written instruction of 2026-11-29. Row was already traced to a primary source by the pipeline (ft_curation_tier='primary_confirmed'); the human sign-off was not captured at the time and is recorded here after the fact.
+1139,Genistein,Monoamine oxidase,MAOA,bioactivity,,literature,27118978,David Adeyinka,2026-09-17,primary_confirmed, | CONFIRMED_CLEAN
+1140,Ferulic acid,Alpha-synuclein,SNCA,bioactivity,,literature,30113007,David Adeyinka,2026-11-29,primary_confirmed,RETROSPECTIVE_SIGNOFF 2026-11-29: recorded on written instruction of 2026-11-29. Row was already traced to a primary source by the pipeline (ft_curation_tier='primary_confirmed'); the human sign-off was not captured at the time and is recorded here after the fact.
+1141,Capsaicin,Transient receptor potential cation channel subfamily V member 1,TRPV1,bioactivity,agonist,in_vitro,9349813,David Adeyinka,2026-09-17,primary_confirmed,REPOINT: replaces 2017 review (ev1130) with Caterina 1997 primary
