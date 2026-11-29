@@ -1,0 +1,3 @@
+# The whole runtime dependency list. Nothing else is needed to run the demo,
+# the web interface or the verifier.
+relate-db==1.4.0        # the embedded graph engine (import name: relate)
