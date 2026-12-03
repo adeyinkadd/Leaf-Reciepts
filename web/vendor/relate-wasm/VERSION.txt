@@ -1,0 +1,4 @@
+@relate/relate-wasm 1.5.0, vendored from the npm registry on 2026-12-03.
+Complete package including snippets/ - the glue imports from there and the
+module will not load without it.
+Upstream: https://github.com/relatedb/relate (Apache-2.0).

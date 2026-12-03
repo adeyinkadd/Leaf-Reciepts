@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence graph in the browser — Relate WebAssembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <svg class="motif" viewBox="0 0 440 300" role="img" aria-label="An evidence path: plant, compound, target. The weakest hop decides the tag.">
+    <g class="m-edges" fill="none" stroke-width="2">
+      <path d="M150 150 C180 150 180 150 214 150" stroke="#4a5a52" stroke-dasharray="2 4"/>
+      <path d="M326 150 C353 150 353 58 380 58" stroke="#6b7871" stroke-dasharray="6 4"/>
+      <path d="M326 150 C353 150 353 150 380 150" stroke="#3fb86a" stroke-width="3.5"/>
+      <path d="M326 150 C353 150 353 242 380 242" stroke="#6b7871" stroke-dasharray="6 4"/>
+    </g>
+    <g class="m-nodes">
+      <rect x="14" y="136" width="136" height="28" rx="8"/><text x="26" y="154">Talinum triangulare</text>
+      <rect x="214" y="136" width="112" height="28" rx="8" class="m-focus"/><text x="228" y="154">Biochanin</text>
+      <rect x="380" y="44" width="56" height="28" rx="8"/><text x="397" y="62">ER</text>
+      <rect x="380" y="136" width="56" height="28" rx="8" class="m-ok"/><text x="389" y="154">MAO-B</text>
+      <rect x="380" y="228" width="56" height="28" rx="8"/><text x="391" y="246">EGFR</text>
+    </g>
+    <g class="m-cap"><text x="14" y="100">PLANT</text><text x="214" y="100">COMPOUND</text><text x="380" y="20">TARGET</text></g>
+  </svg>
+  <h1>Nigerian <span style="white-space:nowrap">medicinal-plant</span> evidence graph <span class="exp">in your browser</span></h1>
+  <p class="sub">The same graph, running on Relate compiled to WebAssembly. No server,
+     no install, no database process — the engine and the data are both in this tab.
+     Every link still carries its evidence status, and only <b>VERIFIED</b> means a
+     human signed off a primary source.</p>
+  <div id="meta" class="meta">loading the engine…</div>
+  <div id="legend" class="legend"></div>
+</header>
+
+<main>
+  <section class="panel headline">
+    <h2>Claim checker</h2>
+    <p class="hint">Pick a compound and a target.</p>
+    <form id="check-form">
+      <input id="c-in" list="compounds" placeholder="compound" autocomplete="off" required>
+      <input id="t-in" list="targets" placeholder="target" autocomplete="off" required>
+      <button type="submit">Check</button>
+    </form>
+    <datalist id="compounds"></datalist>
+    <datalist id="targets"></datalist>
+    <div class="examples">
+      Try:
+      <button class="ex" data-c="candidate_pool:166" data-t="target:144">Biochanin A &rarr; MAO-B</button>
+      <button class="ex" data-c="compounds:1" data-t="target:3">beta-amyrin &rarr; CB1</button>
+      <button class="ex" data-c="candidate_pool:1045" data-t="target:144">genistein &rarr; MAO-B</button>
+      <button class="ex" data-c="candidate_pool:82" data-t="target:36">(&plusmn;)-catechin &rarr; arginase</button>
+    </div>
+    <div id="card" class="card"></div>
+  </section>
+
+  <details class="panel fold">
+    <summary><h2>Run Cypher</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <p class="hint">This is the real engine. Read-only queries only; write verbs are
+       refused in the page just as they are on the server.</p>
+    <form id="cy-form">
+      <input id="cy-in" value="MATCH (c:Compound)-[:HAS_EVIDENCE]->(e:Evidence) WHERE e.assessment = 'VERIFIED' RETURN c.display_name AS compound, e.pmid AS pmid">
+      <button type="submit">Run</button>
+    </form>
+    <div id="cy-out"></div>
+  </div>
+  </details>
+
+  <details class="panel fold">
+    <summary><h2>Graph view</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <p class="hint">Edge colour is the evidence tag; grey dashed is a hypothesis.</p>
+    <form id="focus-form">
+      <input id="focus-in" placeholder="focus on… e.g. Olax mannii, Afzelin, NF-kB">
+      <button type="submit">Show</button>
+    </form>
+    <div id="graph-wrap"><svg id="graph" role="img"
+         aria-label="evidence graph neighbourhood"></svg></div>
+    <div id="edge-detail" class="edge-detail"></div>
+  </div>
+  </details>
+</main>
+
+<footer>
+  <p>Engine: <code>@relate/relate-wasm</code>, vendored into this repository.
+     Tags are computed once by the Python rules in <code>evidence_graph/core.py</code>
+     and shipped with the graph, so the browser and the server can never disagree
+     about what counts as verified.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigerian <span style="white-space:nowrap">medicinal-plant</span> evidence graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg class="motif" viewBox="0 0 440 300" role="img" aria-label="An evidence path: plant, compound, target. The weakest hop decides the tag.">
+    <g class="m-edges" fill="none" stroke-width="2">
+      <path d="M150 150 C180 150 180 150 214 150" stroke="#4a5a52" stroke-dasharray="2 4"/>
+      <path d="M326 150 C353 150 353 58 380 58" stroke="#6b7871" stroke-dasharray="6 4"/>
+      <path d="M326 150 C353 150 353 150 380 150" stroke="#3fb86a" stroke-width="3.5"/>
+      <path d="M326 150 C353 150 353 242 380 242" stroke="#6b7871" stroke-dasharray="6 4"/>
+    </g>
+    <g class="m-nodes">
+      <rect x="14" y="136" width="136" height="28" rx="8"/><text x="26" y="154">Talinum triangulare</text>
+      <rect x="214" y="136" width="112" height="28" rx="8" class="m-focus"/><text x="228" y="154">Biochanin</text>
+      <rect x="380" y="44" width="56" height="28" rx="8"/><text x="397" y="62">ER</text>
+      <rect x="380" y="136" width="56" height="28" rx="8" class="m-ok"/><text x="389" y="154">MAO-B</text>
+      <rect x="380" y="228" width="56" height="28" rx="8"/><text x="391" y="246">EGFR</text>
+    </g>
+    <g class="m-cap"><text x="14" y="100">PLANT</text><text x="214" y="100">COMPOUND</text><text x="380" y="20">TARGET</text></g>
+  </svg>
+  <h1>Nigerian medicinal-plant evidence graph</h1>
+  <p class="sub">Every link carries its evidence status. Only <b>VERIFIED</b> means a
+     human signed off a primary source. Hypotheses are never stated as fact.</p>
+  <div id="meta" class="meta"></div>
+  <div id="legend" class="legend"></div>
+</header>
+
+<main>
+  <section class="panel headline">
+    <h2>Claim checker</h2>
+    <p class="hint">Pick a compound and a target. You get the tag, the evidence rows,
+       the citation and the path, hop by hop.</p>
+    <form id="check-form">
+      <input id="c-in" list="compounds" placeholder="compound, e.g. Biochanin"
+             autocomplete="off" required>
+      <input id="t-in" list="targets" placeholder="target, e.g. Monoamine oxidase B"
+             autocomplete="off" required>
+      <button type="submit">Check</button>
+    </form>
+    <datalist id="compounds"></datalist>
+    <datalist id="targets"></datalist>
+    <div class="examples">
+      Try:
+      <button class="ex" data-c="Biochanin" data-t="Monoamine oxidase B">Biochanin A &rarr; MAO-B</button>
+      <button class="ex" data-c="Beta-amyrin" data-t="CB1">beta-amyrin &rarr; CB1</button>
+      <button class="ex" data-c="Genistein" data-t="Monoamine oxidase B">genistein &rarr; MAO-B</button>
+      <button class="ex" data-c="catechin" data-t="Arginase">(&plusmn;)-catechin &rarr; arginase</button>
+    </div>
+    <div id="card" class="card"></div>
+  </section>
+
+  <details class="panel fold">
+    <summary><h2>Explore</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <p class="hint">Search a plant, compound or target to see its paths and its
+       neighbourhood.</p>
+    <form id="search-form">
+      <input id="q-in" placeholder="e.g. Olax mannii, luteolin, arginase"
+             autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div id="results" class="results"></div>
+    <div id="paths"></div>
+  </div>
+  </details>
+
+  <details class="panel fold">
+    <summary><h2>Graph view</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <p class="hint">Edge colour is the evidence tag. Grey dashed means a hypothesis:
+       a prediction nobody has tested.</p>
+    <div id="graph-wrap"><svg id="graph" role="img"
+         aria-label="evidence graph neighbourhood"></svg></div>
+    <div id="edge-detail" class="edge-detail"></div>
+  </div>
+  </details>
+
+  <details class="panel fold" id="llm-panel" hidden>
+    <summary><h2>Free text <span class="exp">experimental</span></h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <p class="hint">Plain English becomes one read-only Cypher query. A model can write
+       a query that answers a different question than the one you asked, so every
+       answer is reconciled against the store. Trust the reconciliation line.</p>
+    <form id="ask-form">
+      <input id="ask-in" placeholder="e.g. which compounds have a verified link to arginase?">
+      <button type="submit">Ask</button>
+    </form>
+    <div id="ask-out"></div>
+  </div>
+  </details>
+</main>
+
+<footer>
+  <p>Store: <code id="store-name">...</code> &mdash; a single Relate file, committed to
+     the repository. The demo never touches the source database.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
