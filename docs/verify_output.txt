@@ -1,0 +1,74 @@
+Claim: python 3.9 or newer
+   ✓ running 3.13
+Claim: the store is a single committed file
+   ✓ nigerian_kg.rl, 712 KB
+Claim: the graph holds 524 nodes and 779 relationships
+   ✓ 524 nodes, 779 relationships
+Claim: node counts by type match the published table
+   ✓ {"Claim": 7, "Compound": 101, "Disease": 3, "Evidence": 156, "Hypothesis": 106, "Species": 76, "Target": 75}
+Claim: the store matches the exported subgraph manifest
+   ✓ source: nigerian_compounds.db (sign-offs of 2026-11-29)
+Claim: 26 compounds carry a human sign-off decision
+   ✓ role='anchor'
+Claim: 27 evidence rows are human-signed
+   ✓ human_verified = true
+Claim: 28 evidence rows assess as VERIFIED (signed, plus supersession inheritance)
+   ✓ assessment='VERIFIED'
+Claim: no VERIFIED compound-to-target row exists without a PMID and a named signer
+   ✓ offending rows: none
+Claim: the only signed rows without a PMID are the two curated isolation rows
+   ✓ ev[5, 6] - plant-occurrence rows signed by the curation pass, no primary paper attached
+Claim: a VERIFIED row is never inherited across a different compound or target
+   ✓ cross-link supersessions held back: 1
+Claim: computational predictions never carry a PMID
+   ✓ PREDICTION rows with a pmid: 0
+Claim: only proposed hypotheses are in the store (106 of them)
+   ✓ status='proposed'
+Claim: no hypothesis is built on a rejected compound
+   ✓ hypotheses touching a rejected compound: 0
+Claim: every plant-to-disease path is capped by its unsourced disease hop
+   ✓ 3 unsourced disease edges; 4-hop path tags: ['UNASSESSED']
+Claim: this build runs on Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39
+   ✓ Linux x86_64, python 3.13.18
+Claim: the demo runs with no API key and no network
+   ✓ 7 questions answered offline
+Claim: a four-step plant-to-disease path is built and tagged in well under a second
+   ✓ 3 path(s) in 3 ms, e.g. Olax mannii -> Afzelin (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB -> inflammation [UNASSESSED]
+Claim: the disputed case shows both sides, not a verdict
+   ✓ DISPUTED: 2 supporting (PMIDs 29501766, 21620566), 1 refuting (PMID 22646533)
+Claim: adding a signed row flips a link from grey dashed to green, on a copy
+   ✓ grey dashed -> green on the copy; committed store still HYPOTHESIS
+Claim: retracting the most load-bearing link leaves 26 leads UNSUPPORTED
+   ✓ Afzelin (kaempferol 3-O-alph -> NF-kB retracted on a throwaway copy: 26 leads UNSUPPORTED
+Claim: the MCP server answers with the evidence status attached
+   ✓ check_link returned HYPOTHESIS with a refusal and safe_to_state_as_fact=false
+Claim: Biochanin A -> MAO-B is VERIFIED and cites PMID 28069007
+   ✓ checked
+Claim: beta-amyrin -> CB1 is DISPUTED, 2 supporting and 1 refuting
+   ✓ supporting 2, refuting 1
+Claim: genistein -> MAO-B is refused as a HYPOTHESIS
+   ✓ hypothesis [139]
+Claim: the retired racemate link reads REJECTED, not verified
+   ✓ checked
+Claim: 26 proposed leads depend on Afzelin -> NF-κB
+   ✓ 26 dependents
+Claim: free-text mode is off unless it is switched on
+   ✓ RELATE_AGENT_LLM=unset
+Claim: free-text mode refuses writes and non-queries
+   ✓ checked
+Claim: the browser bundle tags agree with the Python rules
+   ✓ 207 tagged links agree
+Claim: the web interface answers on a local port
+   ✓ /api/meta and /api/check answered
+Claim: the private source database is not in the repository
+   ✓ no .db files
+Claim: no stale GitHub account name is left anywhere in the repository
+   ✓ every GitHub reference names adeyinkadd
+Claim: the CI badge points at this repository's real workflow file
+   ✓ adeyinkadd/nigerian-evidence-graph -> .github/workflows/ci.yml
+Claim: the figure at the top of the README matches the current store
+   ✓ figure says 524 nodes / 779 relationships, store has 524 / 779; shows DISPUTED, HYPOTHESIS, REJECTED, VERIFIED
+Claim: every screenshot the README and Devpost notes reference exists
+   ✓ 7 assets in docs/screenshots/
+
+36 claims checked, 36 held, 0 failed

@@ -1,0 +1,230 @@
+==============================================================================================
+  Nigerian medicinal-plant evidence graph - Relate single-file store
+  store: data/nigerian_kg.rl
+  524 nodes (Claim 7, Compound 101, Disease 3, Evidence 156, Hypothesis 106, Species 76, Target 75), 779 relationships
+  Link tags: VERIFIED | DISPUTED | INCONCLUSIVE | UNASSESSED | REJECTED | HYPOTHESIS
+  Path tag = weakest hop. Only an all-VERIFIED path is asserted.
+==============================================================================================
+
+----------------------------------------------------------------------------------------------
+Q1. Does Biochanin A inhibit MAO-B, and can you show me the paper?
+----------------------------------------------------------------------------------------------
+  Biochanin  ->  Monoamine oxidase B
+  [VERIFIED] signed off by David Adeyinka on 2026-09-17
+      citation: PMID 28069007 - The Benzopyrone Biochanin-A as a reversible, competitive, and
+      selective monoamine oxidase B inhibitor. BMC complementary and alternative medicine
+      (2017). PMID:28069007
+      finding: Biochanin A inhibited recombinant human MAO-B with IC50 = 0.003 µg/mL,
+      demonstrating high potency and 38-fold selectivity over MAO-A, via reversible
+      competitive inhibition mechanism.
+  evidence rows on this link:
+      ev916   VERIFIED         in_vitro     PMID 28069007   Biochanin A inhibited recombinant
+      human MAO-B with IC50 = 0.
+  paths through this link:
+      [UNASSESSED] Talinum triangulare  ->  Biochanin  ->  Monoamine oxidase B
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   VERIFIED     signed off by David Adeyinka on 2026-09-17
+  4 proposed lead(s) depend on this link: hyp 139 (Genistein), hyp 134 (cajanin), hyp 133
+  (5-methylgenistein), hyp 122 (Kaempferide)
+
+----------------------------------------------------------------------------------------------
+Q2. Is beta-amyrin's cannabinoid-receptor (CB1) mechanism settled, and does it reach pain?
+----------------------------------------------------------------------------------------------
+  [DISPUTED] Beta-amyrin  ->  CB1 (CNR1)
+      claim 762 is recorded as disputed (3 evidence rows, 1 contradicting)
+      weighted support 68.0% (claim 762)
+      REFUTES  | in_vitro | PMID 22646533 - beta-amyrin does NOT directly target cannabinoid
+      receptors; raises endocannabinoid tone instead
+      supports | in_vitro | PMID 29501766 - Pure beta-amyrin (not the mixture) shows
+      functional CB agonism
+      supports | in_vivo_animal | PMID 21620566 - alpha,beta-amyrin 1:1 MIXTURE inhibits
+      inflammatory/neuropathic pain via CB1/CB2 activation
+
+  full evidence trail, as stored:
+      ev1 | VERIFIED | direction=confirms | in_vivo_animal | PMID 21620566
+          alpha,beta-amyrin 1:1 MIXTURE inhibits inflammatory/neuropathic pain via CB1/CB2
+          activation
+      ev2 | VERIFIED | direction=confirms | in_vitro | PMID 29501766
+          Pure beta-amyrin (not the mixture) shows functional CB agonism
+      ev3 | VERIFIED | direction=refutes | in_vitro | PMID 22646533
+          beta-amyrin does NOT directly target cannabinoid receptors; raises endocannabinoid
+          tone instead
+      ev3 CONTRADICTS ev1
+      ev2 SUPPORTS ev1
+
+  the onward path to disease, hop by hop:
+  [UNASSESSED] Olax mannii  ->  Beta-amyrin  ->  CB1  ->  pain
+      compound->species  VERIFIED     isolation signed off by curation pass on 2026-08-22
+          citation: Curated from NMPPDB/Olax mannii record (Nigeria).
+      compound->target   DISPUTED     claim 762 is recorded as disputed (3 evidence rows, 1
+      contradicting)
+      target->disease    UNASSESSED   target-to-disease edge carries no evidence_id (unsourced
+      row in target_relevant_to_disease)
+      NOT ASSERTED: weakest hop is UNASSESSED (target->disease: target-to-disease edge carries
+      no evidence_id (unsourced row in target_relevant_to_disease)).
+
+----------------------------------------------------------------------------------------------
+Q3. Does genistein inhibit MAO-B?
+----------------------------------------------------------------------------------------------
+  [HYPOTHESIS] Genistein  ->  Monoamine oxidase B
+      hypothesis 139 (structural_analogy, confidence 0.75, status proposed) - untested, no
+      evidence row exists
+      hypothesis 139: structural_analogy, confidence 0.75, derived from anchor
+      candidate_pool:166, status proposed
+      REFUSAL: this is a prediction, not a finding. It is not stated as fact.
+
+  what the graph does support for this compound:
+      [VERIFIED] Genistein -> Monoamine oxidase (MAOA) - PMID 27118978
+      MAO-B (target:144) and monoamine oxidase A (target:59) are distinct nodes here. The
+      verified row is the second one; it does not transfer to MAO-B.
+
+----------------------------------------------------------------------------------------------
+Q4. What can Olax mannii treat, and how good is the weakest link in the chain?
+----------------------------------------------------------------------------------------------
+  [UNASSESSED] Olax mannii  ->  Afzelin (kaempferol 3-O-alpha-L-rhamnoside)  ->  NF-kB  ->  inflammation
+      compound->species  VERIFIED     isolation signed off by curation pass on 2026-08-22
+          citation: Curated from NMPPDB/Olax mannii record (Nigeria).
+      compound->target   VERIFIED     signed off by agent pass on 2026-08-22
+          citation: PMID 26475120 - Okoye et al. 2015 (afzelin selective antiproliferative +
+          NF-kB inhibition, K562). PMID 26475120.
+      target->disease    UNASSESSED   target-to-disease edge carries no evidence_id (unsourced
+      row in target_relevant_to_disease)
+      NOT ASSERTED: weakest hop is UNASSESSED (target->disease: target-to-disease edge carries
+      no evidence_id (unsourced row in target_relevant_to_disease)).
+
+  [UNASSESSED] Olax mannii  ->  Afzelin (kaempferol 3-O-alpha-L-rhamnoside)  ->  NF-kB  ->  chronic myelogenous leukemia
+      compound->species  VERIFIED     isolation signed off by curation pass on 2026-08-22
+          citation: Curated from NMPPDB/Olax mannii record (Nigeria).
+      compound->target   VERIFIED     signed off by agent pass on 2026-08-22
+          citation: PMID 26475120 - Okoye et al. 2015 (afzelin selective antiproliferative +
+          NF-kB inhibition, K562). PMID 26475120.
+      target->disease    UNASSESSED   target-to-disease edge carries no evidence_id (unsourced
+      row in target_relevant_to_disease)
+      NOT ASSERTED: weakest hop is UNASSESSED (target->disease: target-to-disease edge carries
+      no evidence_id (unsourced row in target_relevant_to_disease)).
+
+  [UNASSESSED] Olax mannii  ->  Beta-amyrin  ->  CB1  ->  pain
+      compound->species  VERIFIED     isolation signed off by curation pass on 2026-08-22
+          citation: Curated from NMPPDB/Olax mannii record (Nigeria).
+      compound->target   DISPUTED     claim 762 is recorded as disputed (3 evidence rows, 1
+      contradicting)
+      target->disease    UNASSESSED   target-to-disease edge carries no evidence_id (unsourced
+      row in target_relevant_to_disease)
+      NOT ASSERTED: weakest hop is UNASSESSED (target->disease: target-to-disease edge carries
+      no evidence_id (unsourced row in target_relevant_to_disease)).
+
+
+----------------------------------------------------------------------------------------------
+Q5. Which compound had its chemical identity corrected?
+----------------------------------------------------------------------------------------------
+  [corrected_human_approved] 3β- lup-20(29)-en-3ol (Lupeol) (NMPC-380)
+      InChIKey MQYXUWHLBZFQQO-QGTGJCAVSA-N | PubChem CID 649177
+      note: Corrected structure promoted to primary (approved by David Adeyinka). Was a
+      synthetic pyrazolone-thiadiazole C19H20N6O3S mis-mapped under the name Lupeol/CID
+      649177; now the real triterpene C30H50O (ChEMBL289191, InChIKey MQYXUWHLBZFQQO-
+      QGTGJCAVSA-N). Erroneous original preserved in orig_*_pre_v5. NOTE: pubchem_cid 649177
+      still points at the wrong PubChem record and is left as-is in history; do not use it as
+      an identifier for this compound.
+      evidence rows attached: 0
+
+  [curated_compounds_table] Beta-amyrin (compounds:1)
+      InChIKey JFSHUTJDVKUMTJ-QHPUVITPSA-N | PubChem CID 73145
+      evidence rows attached: 4
+
+
+----------------------------------------------------------------------------------------------
+Q6. Is there evidence that (+/-)-catechin inhibits arginase?
+----------------------------------------------------------------------------------------------
+  (+/-) catechin  ->  Arginase
+  [REJECTED] reviewed and retired: SUPERSEDED_BY_1136 2026-11-29: PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and (-)-epicatechin. It did not test the racemate, so this row does not support a (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912 rejection of the same PMID for (-)-epigallocatechin stands.
+       The remaining 1 row(s) are computational predictions, not evidence.
+  evidence rows on this link:
+      ev524   PREDICTION       computational_predicted PMID -          PREDICTED target
+      Arginase (CHEMBL3108635) via 2 similar ChEM
+      ev911   SUPERSEDED_CROSS in_vitro     PMID 24260115   (+)-catechin inhibits arginase
+      with IC50 = 0.8 µM against Le
+  paths through this link:
+      [REJECTED] Entada africana  ->  (+/-) catechin  ->  Arginase
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   REJECTED     reviewed and retired: SUPERSEDED_BY_1136 2026-11-29:
+          PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and
+          (-)-epicatechin. It did not test the racemate, so this row does not support a
+          (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912
+          rejection of the same PMID for (-)-epigallocatechin stands.
+      [REJECTED] Raphia hookeri  ->  (+/-) catechin  ->  Arginase
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   REJECTED     reviewed and retired: SUPERSEDED_BY_1136 2026-11-29:
+          PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and
+          (-)-epicatechin. It did not test the racemate, so this row does not support a
+          (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912
+          rejection of the same PMID for (-)-epigallocatechin stands.
+      [REJECTED] Solanum aethiopicum  ->  (+/-) catechin  ->  Arginase
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   REJECTED     reviewed and retired: SUPERSEDED_BY_1136 2026-11-29:
+          PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and
+          (-)-epicatechin. It did not test the racemate, so this row does not support a
+          (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912
+          rejection of the same PMID for (-)-epigallocatechin stands.
+      [REJECTED] Talinum triangulare  ->  (+/-) catechin  ->  Arginase
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   REJECTED     reviewed and retired: SUPERSEDED_BY_1136 2026-11-29:
+          PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and
+          (-)-epicatechin. It did not test the racemate, so this row does not support a
+          (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912
+          rejection of the same PMID for (-)-epigallocatechin stands.
+      [REJECTED] Ziziphus mucronata Willd  ->  (+/-) catechin  ->  Arginase
+          compound->species  UNASSESSED   occurrence listed in NMPPDB species listing, not
+          independently reviewed
+          compound->target   REJECTED     reviewed and retired: SUPERSEDED_BY_1136 2026-11-29:
+          PMID 24260115 tested (+)-catechin (IC50 0.8 uM vs ARG-L, competitive), EGCG and
+          (-)-epicatechin. It did not test the racemate, so this row does not support a
+          (+/-)-catechin -> arginase link. Signed off by David Adeyinka. The separate ev912
+          rejection of the same PMID for (-)-epigallocatechin stands.
+
+
+----------------------------------------------------------------------------------------------
+Q7. If a verified link turned out to be wrong, what else would fall over?
+----------------------------------------------------------------------------------------------
+  verified links that other leads depend on:
+      Afzelin (kaempferol 3-O-alpha-L-rhamnoside)    -> NF-kB                              26
+      lead(s)
+      kaempferol                                     -> Cytochrome P450 1B1                 9
+      lead(s)
+      4,5,7-trihydroxyflavone Apigenin               -> Cytochrome P450 1B1                 7
+      lead(s)
+      Genistein                                      -> Monoamine oxidase                   6
+      lead(s)
+      Luteolin                                       -> Xanthine dehydrogenase/oxidase      6
+      lead(s)
+      Chicoric acid                                  -> HIV-1 integrase                     6
+      lead(s)
+
+  what-if, on a throwaway copy of the store:
+      Afzelin (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB was VERIFIED; mark it REJECTED and:
+          hyp 177  kampferol-3-O-rhamnoside       [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 152  Kaempferitrin                  [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 153  Quercertin-3-rhamnoside        [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 157  Kaempferol 3-O-rutinoside      [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 163  Myricetin 3-O-α-L-rhamnopyrano [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 162  Myricitrin                     [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 201  Kaempferol-3-O-glycopyranoside [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          hyp 178  NMPC_002_PubChem CID 21606527  [UNSUPPORTED] its only basis was Afzelin
+          (kaempferol 3-O-alpha-L-rhamnoside) -> NF-kB, which is now REJECTED
+          ... and 18 more
+      26 proposed lead(s) depended on this link. Retract it and every one of them is
+      UNSUPPORTED.
+      The committed store was copied, not modified.
+
+  Every link above carries a tag. Only VERIFIED means a human signed off a primary source.
