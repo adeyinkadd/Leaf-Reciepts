@@ -166,7 +166,7 @@ function check(ckey, tkey) {
     const d = el("div", "stud");
     const top = el("div", "stud-top");
     top.append(el("span", "stud-type", studyName(r.study)), chip(r.assessment, STUDYSTAT));
-    d.append(top, el("p", "stud-find", esc(r.finding) || "No finding recorded."));
+    d.append(top, el("p", "stud-find", (esc(r.finding) || "").replace(/\//g, "/\u200b") || "No finding recorded."));
     const a = pmidLink(r.pmid);
     if (a) { const f = el("div", "stud-src"); f.append(el("span", null, "Published paper: "), a); d.append(f); }
     else d.append(el("div", "stud-src", "No published paper behind this one."));
