@@ -27,17 +27,24 @@ function guard(cypher) {
   return null;
 }
 
+const step = (t) => { const n = $("#ld-step"); if (n) n.textContent = t; };
+const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
 async function boot() {
   const t0 = performance.now();
   await init();
+  step("Reading the evidence bundle");
   B = await (await fetch("bundle.json")).json();
   const tLoad = performance.now();
+  step("Building the graph in this tab");
+  await nextPaint();
   DB = new RelateDb();
   for (const [cypher, params] of B.statements) {
     const res = JSON.parse(DB.execute(cypher, JSON.stringify(params)));
     if (res.error) throw new Error(res.error + " :: " + cypher.slice(0, 80));
   }
   const t1 = performance.now();
+  step("Drawing the page");
   const n = run("MATCH (n) RETURN count(n) AS c")[0].c;
   const e = run("MATCH ()-[r]->() RETURN count(r) AS c")[0].c;
   $("#meta").textContent =
@@ -354,6 +361,16 @@ $("#focus-form").addEventListener("submit", (e) => {
   if (k) showGraph(k);
 });
 
-boot().catch((e) => {
+boot().then(() => {
+  const l = $("#loader");
+  if (l) { l.classList.add("done"); setTimeout(() => l.remove(), 400); }
+}).catch((e) => {
   $("#meta").textContent = "could not start the engine: " + e.message;
+  const l = $("#loader");
+  if (l) {
+    l.classList.add("failed");
+    $(".ld-title").textContent = "The engine could not start";
+    step(e.message + ". Try a hard refresh, or use a current Chrome, Edge, Firefox or Safari.");
+    $(".ld-ring").style.display = "none";
+  }
 });

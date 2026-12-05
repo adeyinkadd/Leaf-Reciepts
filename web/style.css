@@ -132,3 +132,15 @@ h2:before{display:inline;margin:0 12px 0 0}
 .headline h2:before{display:block;margin:0 0 10px}
 ::selection{background:rgba(229,140,87,.35)}
 pre{max-height:320px}
+
+/* loading screen for the in-browser build */
+#loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .35s}
+#loader.done{opacity:0;pointer-events:none}
+.ld-box{text-align:center;max-width:420px;padding:0 24px}
+.ld-ring{width:44px;height:44px;margin:0 auto 22px;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:ldspin .9s linear infinite}
+.ld-title{font:300 26px/1.2 var(--sans);letter-spacing:-.01em;margin-bottom:10px}
+.ld-step{font:400 13px var(--mono);color:var(--accent);margin-bottom:14px}
+.ld-note{font-size:14px;color:var(--mut)}
+#loader.failed .ld-step{color:var(--rejected)}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ld-ring{animation-duration:3s}}

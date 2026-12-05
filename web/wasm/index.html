@@ -7,9 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-box">
+    <div class="ld-ring" aria-hidden="true"></div>
+    <div class="ld-title">Starting the evidence graph</div>
+    <div id="ld-step" class="ld-step">Loading the Relate engine (WebAssembly)</div>
+    <div class="ld-note">This runs entirely in your browser. The first load takes a few seconds.</div>
+  </div>
+</div>
 <header>
   <svg class="motif" viewBox="0 0 440 300" role="img" aria-label="An evidence path: plant, compound, target. The weakest hop decides the tag.">
     <g class="m-edges" fill="none" stroke-width="2">
@@ -91,6 +99,6 @@
      and shipped with the graph, so the browser and the server can never disagree
      about what counts as verified.</p>
 </footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
