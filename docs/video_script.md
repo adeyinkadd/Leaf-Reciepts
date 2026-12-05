@@ -61,8 +61,8 @@ touched by a demo."
 ### 1:25 – 1:45 · One file, no server, also in the browser
 
 **On screen.** `ls -lh data/nigerian_kg.rl` → 712K. Then `cat requirements.txt` → one
-line. Then the browser page reloading: "524 nodes, 779 relationships built in this tab in
-2.7 seconds."
+line. Then the browser page reloading: "Ready. 524 items and 779 links loaded in your browser
+in 2.8 seconds."
 
 **Narration.** "The whole database is one seven-hundred-and-twelve kilobyte file,
 committed to the repository. One dependency. No server, no container, no restore step.

@@ -28,6 +28,14 @@ function guard(cypher) {
 }
 
 const step = (t) => { const n = $("#ld-step"); if (n) n.textContent = t; };
+const PLAIN = {
+  VERIFIED: "Confirmed. A person checked this claim against a published paper.",
+  DISPUTED: "Disputed. The studies disagree, so this is not settled.",
+  REJECTED: "Rejected. The evidence says this claim is not true.",
+  INCONCLUSIVE: "Inconclusive. It has been studied, but there is no clear answer.",
+  UNASSESSED: "Not checked yet. Nobody has reviewed the evidence for this claim.",
+  HYPOTHESIS: "Only a prediction. A computer suggested it, but there is no evidence behind it yet."
+};
 const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
 async function boot() {
@@ -48,8 +56,7 @@ async function boot() {
   const n = run("MATCH (n) RETURN count(n) AS c")[0].c;
   const e = run("MATCH ()-[r]->() RETURN count(r) AS c")[0].c;
   $("#meta").textContent =
-    `${n} nodes, ${e} relationships built in this tab in ${Math.round(t1 - tLoad)} ms ` +
-    `(engine ready in ${Math.round(tLoad - t0)} ms). Source: ${B.generated_from}.`;
+    `Ready. ${n} items and ${e} links loaded in your browser in ${((t1 - t0) / 1000).toFixed(1)} seconds.`;
 
   const lg = $("#legend");
   const styles = {};
@@ -122,7 +129,9 @@ function check(ckey, tkey) {
   }
   const h = el("div", "claim");
   h.append(tagEl(link.tag), el("span", null, `  ${nameOf(ckey)}  →  ${nameOf(tkey)}`));
-  out.append(h, el("div", "reason", link.reason));
+  out.append(h);
+  if (PLAIN[link.tag]) out.append(el("p", "plain", PLAIN[link.tag]));
+  out.append(el("div", "reason", link.reason));
   const src = [];
   link.citations.forEach((c) => {
     const d = el("div", "cite"); const a = pmidLink(c.pmid);
@@ -135,8 +144,8 @@ function check(ckey, tkey) {
   });
   link.detail.forEach((t) => src.push(el("div", "empty", t)));
   if (link.tag === "HYPOTHESIS") out.append(el("div", "refusal",
-    "Refusal: this is a prediction, not a finding. It is not stated as fact."));
-  if (src.length) out.append(acc("Source", link.citations.length ? link.citations.length + " cited" : "", src, true));
+    "This is a prediction, not a finding, so the page will not state it as fact."));
+  if (src.length) out.append(acc("Published source", link.citations.length ? link.citations.length + " cited" : "", src, true));
 
   const rows = run(
     "MATCH (c:Compound)-[:HAS_EVIDENCE]->(e:Evidence)-[:EVIDENCE_FOR_TARGET]->(t:Target) " +
@@ -158,7 +167,7 @@ function check(ckey, tkey) {
       tr.append(el("td", null, esc(r.finding).slice(0, 160)));
       tb.append(tr);
     });
-    out.append(acc("Evidence rows", String(rows.length), [tb]));
+    out.append(acc("Individual studies", String(rows.length), [tb]));
   }
 
   // paths: plant -> compound -> target -> disease, weakest hop wins
@@ -196,10 +205,10 @@ function check(ckey, tkey) {
       pathBoxes.push(box);
     });
   });
-  if (pathBoxes.length) out.append(acc("Path, hop by hop", pathBoxes.length + (pathBoxes.length > 1 ? " paths" : " path"), pathBoxes));
+  if (pathBoxes.length) out.append(acc("How the plant connects to the disease", pathBoxes.length + (pathBoxes.length > 1 ? " paths" : " path"), pathBoxes));
 
   const dep = B.dependents[ckey + "|" + tkey];
-  if (dep) out.append(acc("Leads that depend on this link", String(dep.length), [el("div", "warn",
+  if (dep) out.append(acc("Other claims that rely on this one", String(dep.length), [el("div", "warn",
     `${dep.length} proposed lead(s) depend on this link: ` +
     dep.map((d) => `hyp ${d.hypothesis_id} (${d.subject})`).join(", ") +
     ". If this link were wrong, every one of them would lose its basis.")]));

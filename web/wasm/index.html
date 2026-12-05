@@ -36,27 +36,35 @@
     <g class="m-cap"><text x="14" y="100">PLANT</text><text x="214" y="100">COMPOUND</text><text x="380" y="20">TARGET</text></g>
   </svg>
   <h1>Nigerian <span style="white-space:nowrap">medicinal-plant</span> evidence graph <span class="exp">in your browser</span></h1>
-  <p class="sub">The same graph, running on Relate compiled to WebAssembly. No server,
-     no install, no database process — the engine and the data are both in this tab.
-     Every link still carries its evidence status, and only <b>VERIFIED</b> means a
-     human signed off a primary source.</p>
-  <div id="meta" class="meta">loading the engine…</div>
-  <div id="legend" class="legend"></div>
+  <p class="sub">Many Nigerian plants are said to help against disease. This page checks
+     whether the science backs that up. Choose a chemical from a plant and the protein in the
+     body it is claimed to act on, and see whether a person has confirmed the claim against a
+     published paper. Everything runs in your browser and nothing is sent anywhere.</p>
+  <div class="key" aria-label="What the colours mean">
+    <span><i class="k v"></i><b>Confirmed.</b> A person checked it against a published paper.</span>
+    <span><i class="k d"></i><b>Disputed.</b> Studies disagree.</span>
+    <span><i class="k r"></i><b>Rejected.</b> The evidence says no.</span>
+    <span><i class="k i"></i><b>Inconclusive.</b> Studied, but no clear answer.</span>
+    <span><i class="k u"></i><b>Not checked.</b> Nobody has reviewed it yet.</span>
+    <span><i class="k h"></i><b>Prediction.</b> A computer guess, not evidence.</span>
+  </div>
+  <div id="meta" class="meta">Loading…</div>
+  <div id="legend" class="legend" hidden></div>
 </header>
 
 <main>
   <section class="panel headline">
-    <h2>Claim checker</h2>
-    <p class="hint">Pick a compound and a target.</p>
+    <h2>Check a claim</h2>
+    <p class="hint">Pick a compound (a chemical found in a plant) and a target (the protein it is said to affect), or tap an example below.</p>
     <form id="check-form">
-      <input id="c-in" list="compounds" placeholder="compound" autocomplete="off" required>
-      <input id="t-in" list="targets" placeholder="target" autocomplete="off" required>
-      <button type="submit">Check</button>
+      <input id="c-in" list="compounds" placeholder="Compound, e.g. Biochanin A" autocomplete="off" required>
+      <input id="t-in" list="targets" placeholder="Target, e.g. MAO-B" autocomplete="off" required>
+      <button type="submit">Check this claim</button>
     </form>
     <datalist id="compounds"></datalist>
     <datalist id="targets"></datalist>
     <div class="examples">
-      Try:
+      Examples:
       <button class="ex" data-c="candidate_pool:166" data-t="target:144">Biochanin A &rarr; MAO-B</button>
       <button class="ex" data-c="compounds:1" data-t="target:3">beta-amyrin &rarr; CB1</button>
       <button class="ex" data-c="candidate_pool:1045" data-t="target:144">genistein &rarr; MAO-B</button>
@@ -66,24 +74,24 @@
   </section>
 
   <details class="panel fold">
-    <summary><h2>Run Cypher</h2><span class="chev" aria-hidden="true"></span></summary>
+    <summary><h2>Ask your own question (advanced)</h2><span class="chev" aria-hidden="true"></span></summary>
     <div class="fold-body">
-    <p class="hint">This is the real engine. Read-only queries only; write verbs are
-       refused in the page just as they are on the server.</p>
+    <p class="hint">For people who know graph databases. This box takes queries in Cypher, the
+       language used to search a graph. You can only read the data, never change it.</p>
     <form id="cy-form">
       <input id="cy-in" value="MATCH (c:Compound)-[:HAS_EVIDENCE]->(e:Evidence) WHERE e.assessment = 'VERIFIED' RETURN c.display_name AS compound, e.pmid AS pmid">
-      <button type="submit">Run</button>
+      <button type="submit">Run query</button>
     </form>
     <div id="cy-out"></div>
   </div>
   </details>
 
   <details class="panel fold">
-    <summary><h2>Graph view</h2><span class="chev" aria-hidden="true"></span></summary>
+    <summary><h2>Map of connections</h2><span class="chev" aria-hidden="true"></span></summary>
     <div class="fold-body">
-    <p class="hint">Edge colour is the evidence tag; grey dashed is a hypothesis.</p>
+    <p class="hint">Each line is a claim linking two things. Its colour shows how well supported it is (see the key at the top). Grey dashed lines are predictions, not evidence.</p>
     <form id="focus-form">
-      <input id="focus-in" placeholder="focus on… e.g. Olax mannii, Afzelin, NF-kB">
+      <input id="focus-in" placeholder="Search a plant, compound or target, e.g. Olax mannii or Afzelin">
       <button type="submit">Show</button>
     </form>
     <div id="graph-wrap"><svg id="graph" role="img"
@@ -94,10 +102,10 @@
 </main>
 
 <footer>
-  <p>Engine: <code>@relate/relate-wasm</code>, vendored into this repository.
-     Tags are computed once by the Python rules in <code>evidence_graph/core.py</code>
-     and shipped with the graph, so the browser and the server can never disagree
-     about what counts as verified.</p>
+  <p>How it works: the evidence labels are worked out once, by the rules in
+     <code>evidence_graph/core.py</code>, and shipped with the data. The graph database
+     (<code>@relate/relate-wasm</code>) is included in this repository and runs inside this
+     page, so the page and the server always agree on what counts as confirmed.</p>
 </footer>
 <script type="module" src="app.js?v=2"></script>
 </body>

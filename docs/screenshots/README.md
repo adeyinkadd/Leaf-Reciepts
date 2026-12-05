@@ -7,10 +7,11 @@ item 5 is a shell session. `graph_view.svg` is not a capture — it is generated
 interfaces use, so it can be regenerated and checked.
 
 ### `01_wasm_page.png`
-**The whole database, running in a browser tab.** 524 nodes and 779 relationships are
-rebuilt in the page by the real Relate engine compiled to WebAssembly — 2.7 seconds,
-engine ready in 91 ms. No server, no install, no database process. The Cypher panel below
-opens to run queries against that engine, in the page.
+**The whole database, running in a browser tab.** 524 items and 779 links are
+rebuilt in the page by the real Relate engine compiled to WebAssembly, in under three
+seconds. No server, no install, no database process. The page opens with a plain-language
+key to the evidence colours, and the advanced Cypher panel below it runs queries against
+that engine, in the page.
 
 ### `02_verified_with_pmid.png`
 **A verified answer, with the paper.** Biochanin A → MAO-B comes back VERIFIED, signed

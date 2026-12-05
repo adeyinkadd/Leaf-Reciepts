@@ -144,3 +144,12 @@ pre{max-height:320px}
 #loader.failed .ld-step{color:var(--rejected)}
 @keyframes ldspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ld-ring{animation-duration:3s}}
+
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 22px;margin:20px 0 6px;font-size:13.5px;color:var(--mut);max-width:980px}
+.key span{display:flex;align-items:baseline;gap:9px}
+.key b{color:var(--fg);font-weight:500}
+.key i{flex:none;width:18px;height:0;border-top:3px solid;transform:translateY(-3px)}
+.key .v{border-color:var(--verified)}.key .d{border-color:var(--disputed)}.key .r{border-color:var(--rejected)}
+.key .i{border-color:var(--inconclusive)}.key .u{border-color:var(--unassessed)}.key .h{border-top-style:dashed;border-color:var(--hypothesis)}
+.plain{margin:6px 0 14px;font-size:16px;color:var(--fg)}
+.legend[hidden]{display:none}
