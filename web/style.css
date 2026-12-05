@@ -196,3 +196,44 @@ pre{max-height:320px}
 #to-top:hover,#to-top:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 
 .stud,.acc-body,.verdict,.v-a,.v-s,.stud-find{overflow-wrap:break-word}
+
+/* roomier spacing */
+body{line-height:1.65}
+header{padding:84px 40px 56px}
+.sub{margin:28px 0 22px;line-height:1.65}
+.key{gap:16px 32px;margin:34px 0 14px}
+.meta{display:block;margin-top:18px}
+main{gap:40px;padding:16px 40px 90px}
+.panel{padding:40px}
+h2{margin:0 0 10px}
+.how{gap:20px;margin:18px 0 34px}
+.how li{padding:20px 22px 20px 60px}
+.how li:before{left:18px;top:19px}
+form{gap:14px}
+.examples{gap:10px 12px;margin-top:22px}
+.gloss{margin:20px 0 6px}
+.verdict{margin:36px 0 24px;padding:30px 32px}
+.v-safe{margin-top:20px}
+.fold>summary{padding:22px 32px}
+.fold-body{padding:12px 32px 32px}
+.acc{margin:16px 0}
+.acc>summary{padding:20px 24px}
+.acc-body{padding:20px 24px 26px}
+.stud{padding:20px 22px;margin:0 0 16px}
+.story{margin:0 0 16px}
+.step{margin:12px 0}
+footer{padding:40px 40px 80px;line-height:1.7}
+@media (max-width:620px){
+  header{padding:48px 20px 36px}
+  main{gap:26px;padding:12px 20px 70px}
+  .panel{padding:22px}
+  .how{gap:14px;margin:14px 0 24px}
+  .how li{padding:16px 16px 16px 54px}
+  .verdict{margin:26px 0 18px;padding:22px}
+  .fold>summary{padding:22px}
+  .fold-body{padding:8px 22px 26px}
+  .acc>summary{padding:16px 18px}
+  .acc-body{padding:16px 18px 20px}
+  .stud{padding:16px}
+  footer{padding:32px 20px 70px}
+}
