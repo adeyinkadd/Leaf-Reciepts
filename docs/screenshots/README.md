@@ -14,10 +14,12 @@ key to the evidence colours, and the advanced Cypher panel below it runs queries
 that engine, in the page.
 
 ### `02_verified_with_pmid.png`
-**A verified answer, with the paper.** Biochanin A → MAO-B comes back VERIFIED, signed
-off by a named curator on a given date, with PMID 28069007 and the finding quoted:
-IC50 0.003 µg/mL, 38-fold selective over MAO-A. Below it, the path is tagged hop by hop
-— and is *not* asserted, because the plant-occurrence hop was never reviewed.
+**A plain-language answer, with the paper.** "Does Biochanin A act on MAO-B?" comes back
+with a one-line verdict ("Yes. A published study backs this up") and a clear
+"safe to state as fact" flag. Below it, the study is described in plain words with a link
+to the paper (PMID 28069007): IC50 0.003 µg/mL, 38-fold selective over MAO-A. A further
+panel shows the plant-to-disease story step by step and marks it not yet solid, because the
+plant-occurrence step was never reviewed.
 
 ### `03_hypothesis_refusal.png`
 **A refusal.** Genistein → MAO-B is a structural-analogy prediction with confidence 0.75

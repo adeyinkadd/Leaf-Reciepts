@@ -28,14 +28,6 @@ function guard(cypher) {
 }
 
 const step = (t) => { const n = $("#ld-step"); if (n) n.textContent = t; };
-const PLAIN = {
-  VERIFIED: "Confirmed. A person checked this claim against a published paper.",
-  DISPUTED: "Disputed. The studies disagree, so this is not settled.",
-  REJECTED: "Rejected. The evidence says this claim is not true.",
-  INCONCLUSIVE: "Inconclusive. It has been studied, but there is no clear answer.",
-  UNASSESSED: "Not checked yet. Nobody has reviewed the evidence for this claim.",
-  HYPOTHESIS: "Only a prediction. A computer suggested it, but there is no evidence behind it yet."
-};
 const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
 async function boot() {
@@ -120,98 +112,128 @@ const acc = (title, meta, nodes, open) => {
   return d;
 };
 
+const STUDY = { in_vitro: "Lab test on cells or enzymes", in_vivo_animal: "Animal study",
+  computational_predicted: "Computer prediction", clinical: "Human study",
+  in_silico: "Computer model" };
+const studyName = (t) => STUDY[t] || (t ? String(t).replace(/_/g, " ") : "Study");
+const ROWSTAT = { VERIFIED: "Confirmed", SUPERSEDED_CROSS: "Replaced by a newer review",
+  PREDICTION: "Computer prediction", DISPUTED: "Disputed", REJECTED: "Rejected",
+  INCONCLUSIVE: "Inconclusive", UNASSESSED: "Not checked", HYPOTHESIS: "Prediction" };
+const HOPNAME = { "compound->species": "The plant contains the compound",
+  "compound->target": "The compound acts on the target",
+  "target->disease": "The target is involved in the disease" };
+const VERDICT = {
+  VERIFIED: ["Yes. A published study backs this up.", "A person has checked it against the paper, so it can be stated as fact.", true],
+  DISPUTED: ["Not settled. The studies disagree.", "Some evidence supports it and some does not, so it should not be stated as fact.", false],
+  REJECTED: ["No. The evidence says this is not true.", "It was reviewed and retired, so it must not be stated as fact.", false],
+  INCONCLUSIVE: ["No clear answer yet.", "It has been studied, but the results do not settle it.", false],
+  UNASSESSED: ["Not checked yet.", "Nobody has reviewed the evidence for this, so it should not be stated as fact.", false],
+  HYPOTHESIS: ["Only a prediction. There is no evidence yet.", "A computer suggested it. It is a lead to test, never a fact.", false]
+};
+const chip = (tag, map) => el("span", "chip2 " + (tag || "UNASSESSED"), (map || ROWSTAT)[tag] || "No link");
+const STUDYSTAT = { VERIFIED: "Finding checked against the paper", SUPERSEDED_CROSS: "Replaced by a newer review",
+  PREDICTION: "Computer prediction", DISPUTED: "Disputed", REJECTED: "Rejected",
+  INCONCLUSIVE: "Inconclusive", UNASSESSED: "Not checked" };
+
 function check(ckey, tkey) {
   const out = $("#card"); out.textContent = "";
   const link = B.links[ckey + "|" + tkey];
   if (!link) {
-    out.append(el("p", "empty", "no link of any kind between these two in the graph"));
+    out.append(el("p", "empty", "The graph has no link of any kind between these two."));
     return;
   }
-  const h = el("div", "claim");
-  h.append(tagEl(link.tag), el("span", null, `  ${nameOf(ckey)}  →  ${nameOf(tkey)}`));
-  out.append(h);
-  if (PLAIN[link.tag]) out.append(el("p", "plain", PLAIN[link.tag]));
-  out.append(el("div", "reason", link.reason));
-  const src = [];
-  link.citations.forEach((c) => {
-    const d = el("div", "cite"); const a = pmidLink(c.pmid);
-    if (a) d.append(a, el("span", null, " — " + esc(c.citation)));
-    else d.append(el("span", null, esc(c.citation)));
-    if (c.key_finding) d.append(el("div", null, esc(c.key_finding)));
-    if (c.verified_by) d.append(el("div", "empty",
-      `signed off by ${esc(c.verified_by)} on ${esc(c.verification_date)}`));
-    src.push(d);
-  });
-  link.detail.forEach((t) => src.push(el("div", "empty", t)));
-  if (link.tag === "HYPOTHESIS") out.append(el("div", "refusal",
-    "This is a prediction, not a finding, so the page will not state it as fact."));
-  if (src.length) out.append(acc("Published source", link.citations.length ? link.citations.length + " cited" : "", src, true));
+  const cn = nameOf(ckey), tn = nameOf(tkey);
+  const [head, sub, safe] = VERDICT[link.tag] || VERDICT.UNASSESSED;
 
+  // 1. the answer
+  const v = el("div", "verdict " + link.tag);
+  v.append(el("div", "v-q", `Does ${cn} act on ${tn}?`),
+           el("div", "v-a", head), el("div", "v-s", sub));
+  const sf = el("div", "v-safe " + (safe ? "yes" : "no"),
+                safe ? "Safe to state as fact: yes" : "Safe to state as fact: no");
+  v.append(sf);
+  out.append(v);
+
+  // 2. what the studies found
   const rows = run(
     "MATCH (c:Compound)-[:HAS_EVIDENCE]->(e:Evidence)-[:EVIDENCE_FOR_TARGET]->(t:Target) " +
     "WHERE c.key = $c AND t.key = $t " +
     "RETURN e.evidence_id AS id, e.assessment AS assessment, e.study_type AS study, " +
     "e.pmid AS pmid, e.key_finding AS finding", { c: ckey, t: tkey });
-  if (rows.length) {
-    const tb = el("table");
-    tb.innerHTML = "<tr><th>row</th><th>status</th><th>study</th><th>PMID</th>" +
-                   "<th>finding</th></tr>";
-    rows.sort((a, b) => (STRENGTH[b.assessment] || 0) - (STRENGTH[a.assessment] || 0));
-    rows.forEach((r) => {
-      const tr = el("tr");
-      tr.append(el("td", null, "ev" + r.id));
-      const td = el("td"); td.append(tagEl(r.assessment)); tr.append(td);
-      tr.append(el("td", null, esc(r.study) || "—"));
-      const p = el("td"); p.append(pmidLink(r.pmid) || el("span", null, "—"));
-      tr.append(p);
-      tr.append(el("td", null, esc(r.finding).slice(0, 160)));
-      tb.append(tr);
-    });
-    out.append(acc("Individual studies", String(rows.length), [tb]));
-  }
+  rows.sort((a, b) => (STRENGTH[b.assessment] || 0) - (STRENGTH[a.assessment] || 0));
+  const found = [];
+  rows.forEach((r) => {
+    const d = el("div", "stud");
+    const top = el("div", "stud-top");
+    top.append(el("span", "stud-type", studyName(r.study)), chip(r.assessment, STUDYSTAT));
+    d.append(top, el("p", "stud-find", esc(r.finding) || "No finding recorded."));
+    const a = pmidLink(r.pmid);
+    if (a) { const f = el("div", "stud-src"); f.append(el("span", null, "Published paper: "), a); d.append(f); }
+    else d.append(el("div", "stud-src", "No published paper behind this one."));
+    found.push(d);
+  });
+  link.citations.forEach((c) => {
+    if (c.verified_by) found.push(el("div", "empty",
+      `Checked by ${esc(c.verified_by)} on ${esc(c.verification_date)}.`));
+  });
+  if (!found.length) found.push(el("div", "empty", "No studies have been recorded for this pair yet."));
+  out.append(acc("What the studies found", rows.length ? rows.length + (rows.length > 1 ? " studies" : " study") : "none", found, true));
 
-  // paths: plant -> compound -> target -> disease, weakest hop wins
+  // 3. is the whole story solid, plant to disease
   const plants = run("MATCH (c:Compound)-[:ISOLATED_FROM]->(s:Species) WHERE c.key=$k " +
                      "RETURN s.key AS key, s.name AS name ORDER BY name", { k: ckey });
   const dis = run("MATCH (t:Target)-[:RELEVANT_TO_DISEASE]->(d:Disease) WHERE t.key=$k " +
                   "RETURN d.key AS key, d.name AS name", { k: tkey });
-  const pathBoxes = [];
+  const stories = [];
   plants.forEach((s) => {
     (dis.length ? dis : [null]).forEach((d) => {
-      const hops = [], labels = [s.name];
+      const hops = [], labels = [s.name, cn, tn];
       hops.push({ kind: "compound->species",
-                  ...(B.species_hops[ckey + "|" + s.key] || { tag: null, reason: "—" }) });
-      labels.push(nameOf(ckey), nameOf(tkey));
+                  ...(B.species_hops[ckey + "|" + s.key] || { tag: null, reason: "No record." }) });
       hops.push({ kind: "compound->target", tag: link.tag, reason: link.reason });
       if (d) {
         hops.push({ kind: "target->disease",
-                    ...(B.disease_hops[tkey + "|" + d.key] || { tag: null, reason: "—" }) });
+                    ...(B.disease_hops[tkey + "|" + d.key] || { tag: null, reason: "No record." }) });
         labels.push(d.name);
       }
       const weakest = hops.reduce((a, b) =>
         (STRENGTH[a.tag] || 0) <= (STRENGTH[b.tag] || 0) ? a : b);
-      const box = el("div", "path");
-      const head = el("div", "path-head");
-      head.append(tagEl(weakest.tag), el("span", null, "  " + labels.join("  →  ")));
-      box.append(head);
+      const box = el("details", "story");
+      const sm = el("summary");
+      sm.append(el("span", "story-t", labels.join("  →  ")),
+                el("span", "story-r " + (weakest.tag === "VERIFIED" ? "ok" : "weak"),
+                   weakest.tag === "VERIFIED" ? "Every step confirmed" : "Not solid yet"));
+      box.append(sm);
+      const steps = el("div", "steps");
       hops.forEach((h) => {
-        const row = el("div", "hop");
-        row.append(el("span", null, h.kind), el("b", null, h.tag || "NO LINK"),
-                   el("span", null, h.reason));
-        box.append(row);
+        const row = el("div", "step " + (h.tag || "UNASSESSED"));
+        const l = el("div", "step-l"); l.append(el("b", null, HOPNAME[h.kind] || h.kind), chip(h.tag));
+        row.append(l, el("div", "step-n", h.reason));
+        steps.append(row);
       });
+      box.append(steps);
       if (weakest.tag !== "VERIFIED") box.append(el("div", "empty",
-        `Not asserted: weakest hop is ${weakest.tag} (${weakest.kind}).`));
-      pathBoxes.push(box);
+        `A story is only as strong as its weakest step. Here that is: ${(HOPNAME[weakest.kind] || weakest.kind).toLowerCase()}.`));
+      stories.push(box);
     });
   });
-  if (pathBoxes.length) out.append(acc("How the plant connects to the disease", pathBoxes.length + (pathBoxes.length > 1 ? " paths" : " path"), pathBoxes));
+  if (stories.length) {
+    const intro = el("p", "empty", "Plant to compound to target to disease. Every step needs its own evidence, and the weakest step decides how far the story can be trusted.");
+    out.append(acc("Is the whole story from plant to disease solid?",
+      stories.length + (stories.length > 1 ? " stories" : " story"), [intro, ...stories]));
+  }
 
+  // 4. predictions that lean on this result
   const dep = B.dependents[ckey + "|" + tkey];
-  if (dep) out.append(acc("Other claims that rely on this one", String(dep.length), [el("div", "warn",
-    `${dep.length} proposed lead(s) depend on this link: ` +
-    dep.map((d) => `hyp ${d.hypothesis_id} (${d.subject})`).join(", ") +
-    ". If this link were wrong, every one of them would lose its basis.")]));
+  if (dep) out.append(acc("Predictions that lean on this result", String(dep.length), [el("div", "warn",
+    `${dep.length} predicted compound${dep.length > 1 ? "s were" : " was"} suggested because of this result: ` +
+    dep.map((d) => d.subject).join(", ") +
+    ". If this result turned out to be wrong, those predictions would lose their basis.")]));
+
+  // 5. reviewer's note, technical
+  const tech = [el("div", "reason", link.reason)];
+  link.detail.forEach((t) => tech.push(el("div", "empty", t)));
+  out.append(acc("Reviewer's note (technical)", "", tech));
   showGraph(ckey);
 }
 

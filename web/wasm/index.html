@@ -55,7 +55,11 @@
 <main>
   <section class="panel headline">
     <h2>Check a claim</h2>
-    <p class="hint">Pick a compound (a chemical found in a plant) and a target (the protein it is said to affect), or tap an example below.</p>
+    <ol class="how">
+      <li><b>Pick a compound.</b> A chemical found in a plant.</li>
+      <li><b>Pick a target.</b> The protein in the body it is said to affect.</li>
+      <li><b>Read the answer.</b> It tells you whether the claim is backed by evidence.</li>
+    </ol>
     <form id="check-form">
       <input id="c-in" list="compounds" placeholder="Compound, e.g. Biochanin A" autocomplete="off" required>
       <input id="t-in" list="targets" placeholder="Target, e.g. MAO-B" autocomplete="off" required>
@@ -64,12 +68,13 @@
     <datalist id="compounds"></datalist>
     <datalist id="targets"></datalist>
     <div class="examples">
-      Examples:
-      <button class="ex" data-c="candidate_pool:166" data-t="target:144">Biochanin A &rarr; MAO-B</button>
-      <button class="ex" data-c="compounds:1" data-t="target:3">beta-amyrin &rarr; CB1</button>
-      <button class="ex" data-c="candidate_pool:1045" data-t="target:144">genistein &rarr; MAO-B</button>
-      <button class="ex" data-c="candidate_pool:82" data-t="target:36">(&plusmn;)-catechin &rarr; arginase</button>
+      Not sure where to start? Try a question:
+      <button class="ex" data-c="candidate_pool:166" data-t="target:144">Does Biochanin A act on MAO-B?</button>
+      <button class="ex" data-c="compounds:1" data-t="target:3">Does beta-amyrin act on CB1?</button>
+      <button class="ex" data-c="candidate_pool:1045" data-t="target:144">Does genistein act on MAO-B?</button>
+      <button class="ex" data-c="candidate_pool:82" data-t="target:36">Does (&plusmn;)-catechin act on arginase?</button>
     </div>
+    <p class="gloss">MAO-B and arginase are enzymes, proteins that speed up reactions in the body. CB1 is a receptor, a protein that receives signals.</p>
     <div id="card" class="card"></div>
   </section>
 
