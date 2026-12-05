@@ -47,8 +47,8 @@ form button[type=submit]:hover{filter:brightness(1.07);color:#fff8f2}
 .tag.UNASSESSED{background:var(--unassessed)} .tag.HYPOTHESIS{background:var(--hypothesis);color:var(--fg)}
 .claim{font-size:21px;font-weight:300;letter-spacing:-.01em;margin:12px 0}
 .reason{color:var(--mut);margin:4px 0 14px}
-.refusal{border-left:2px solid var(--hypothesis);background:var(--panel-2);padding:12px 16px;margin:12px 0;border-radius:0 10px 10px 0}
-.cite{border-left:2px solid var(--verified);background:var(--panel-2);padding:12px 16px;margin:10px 0;border-radius:0 10px 10px 0;font-size:14px}
+.refusal{border:1px solid var(--line-2);background:var(--panel-2);padding:12px 16px;margin:12px 0;border-radius:10px}
+.cite{border:1px solid var(--line-2);background:var(--panel-2);padding:12px 16px;margin:10px 0;border-radius:10px;font-size:14px}
 .cite a{color:var(--verified)}
 .cite,.refusal,.warn{overflow-wrap:anywhere}
 a{color:var(--accent)}
@@ -74,7 +74,7 @@ svg{display:block;min-height:120px}
 .edge-detail{margin-top:12px;font-size:14px;color:var(--mut);min-height:20px}
 .exp{display:inline-block;border:1px solid var(--line-2);color:var(--accent);border-radius:999px;
   padding:3px 12px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle;margin-left:10px}
-.warn{border-left:2px solid var(--disputed);background:var(--panel-2);padding:12px 16px;margin:10px 0;border-radius:0 10px 10px 0;font-size:14px}
+.warn{border:1px solid var(--line-2);background:var(--panel-2);padding:12px 16px;margin:10px 0;border-radius:10px;font-size:14px}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:400 12.5px var(--mono);color:var(--mut)}
 footer{padding:28px 40px 60px;max-width:1160px;margin:0 auto;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
 code{background:var(--panel-2);padding:2px 7px;border-radius:6px;font:400 12px var(--mono);color:var(--fg)}
@@ -160,10 +160,7 @@ pre{max-height:320px}
 .how li:before{content:counter(hw);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1a0f08;font:500 13px/26px var(--mono);text-align:center}
 .how b{display:block;color:var(--fg);font-weight:500}
 .gloss{margin:12px 0 4px;font-size:13.5px;color:var(--dim)}
-.verdict{margin:22px 0 14px;padding:22px 24px;border-radius:14px;border:1px solid var(--line-2);border-left:6px solid var(--unassessed);background:var(--panel-2)}
-.verdict.VERIFIED{border-left-color:var(--verified)}.verdict.DISPUTED{border-left-color:var(--disputed)}
-.verdict.REJECTED{border-left-color:var(--rejected)}.verdict.INCONCLUSIVE{border-left-color:var(--inconclusive)}
-.verdict.HYPOTHESIS{border-left-color:var(--hypothesis)}
+.verdict{margin:22px 0 14px;padding:22px 24px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel-2)}
 .v-q{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .v-a{font:400 clamp(22px,3vw,30px)/1.2 var(--sans);letter-spacing:-.01em;margin-bottom:8px}
 .v-s{color:var(--mut);max-width:60ch}
@@ -184,9 +181,10 @@ pre{max-height:320px}
 .story-r{font:500 11.5px var(--mono);padding:2px 10px;border-radius:999px;border:1px solid}
 .story-r.ok{color:var(--verified);border-color:var(--verified)}.story-r.weak{color:var(--disputed);border-color:var(--disputed)}
 .steps{padding:4px 16px 12px}
-.step{padding:10px 0 10px 14px;border-left:3px solid var(--unassessed);margin:6px 0}
-.step.VERIFIED{border-left-color:var(--verified)}.step.DISPUTED{border-left-color:var(--disputed)}
-.step.REJECTED{border-left-color:var(--rejected)}.step.INCONCLUSIVE{border-left-color:var(--inconclusive)}
+.step{position:relative;padding:10px 0 10px 22px;margin:6px 0}
+.step:before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--unassessed)}
+.step.VERIFIED:before{background:var(--verified)}.step.DISPUTED:before{background:var(--disputed)}
+.step.REJECTED:before{background:var(--rejected)}.step.INCONCLUSIVE:before{background:var(--inconclusive)}
 .step-l{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .step-l b{font-weight:500}
 .step-n{margin-top:4px;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
