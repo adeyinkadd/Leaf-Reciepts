@@ -1,3 +1,4 @@
 # Only needed for mcp_server.py. Requires Python 3.10+; the rest of the project
-# runs on 3.9.
+# runs on 3.9. Includes the base requirements so one install is enough.
+-r requirements.txt
 mcp==2.3.0

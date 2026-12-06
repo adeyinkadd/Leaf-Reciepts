@@ -71,7 +71,7 @@ docs/video_script.md  a timed two-minute script
 
 | Tag | What it means | Can the agent state it as fact? |
 |---|---|---|
-| **VERIFIED** | A named human signed off a primary source for this link, and no signed row refutes it. | Yes — with the citation |
+| **VERIFIED** | A primary source is signed off for this link, with the signer named, and no signed row refutes it. | Yes — with the citation |
 | **DISPUTED** | Signed evidence both supports and refutes it. | No — both sides are shown |
 | **REJECTED** | Reviewed and did not hold: rejected at sign-off, or retired because the paper tested a different molecule. | No |
 | **INCONCLUSIVE** | Real evidence exists but is weak or mixed — typically a secondary source never traced to a primary paper. | No |
@@ -104,7 +104,7 @@ can tell you that before you spend bench time on them.
 
 | Node | n | |
 |---|---|---|
-| Compound | 101 | 26 carrying a human sign-off decision, 74 appearing only as hypothesis subjects, 1 whose only link was retired |
+| Compound | 101 | 26 carrying a sign-off decision, 74 appearing only as hypothesis subjects, 1 whose only link was retired |
 | Evidence | 156 | 27 human-signed rows; 28 assess as VERIFIED (one inherited through supersession) |
 | Hypothesis | 106 | all `status='proposed'`, none tested |
 | Species | 76 | 23 present in the curated species table, 53 names carried from the source catalogue |
@@ -123,7 +123,7 @@ and never allowed to produce a VERIFIED tag.
 | Store | **1 file**, 712 KB, committed |
 | Graph | **524** nodes, **779** relationships |
 | Install | **1** dependency, pinned |
-| Human sign-offs | **27** evidence rows, **26** compounds |
+| Signed-off evidence | **27** rows (21 signed by me, 6 earlier passes), **26** compounds |
 | Evidence that is actually literature | **49** of 156 rows |
 | Untested leads carried, and labelled as such | **106** |
 | Leads resting on one single signed link | **26** |
@@ -177,7 +177,7 @@ with its provenance, "the database is a file you can commit" is the right shape.
 
 Tags are not an editorial field someone sets. They are computed from the data at query
 time, by precedence rules in `evidence_graph/core.py`, so the only route to VERIFIED is a
-human sign-off on a primary source — you cannot type one in. Two consequences the build
+recorded sign-off on a primary source, with the signer named — you cannot type one in. Two consequences the build
 had to live with:
 
 - **A path takes its weakest hop.** The *Olax mannii* → Afzelin → NF-κB → inflammation
@@ -255,29 +255,11 @@ non-zero if any claim has gone stale.
 
 ## Honest limitations
 
-- **The three target-to-disease edges are unsourced, deliberately.** They carry no
-  evidence id, so every plant→compound→target→disease path is capped at UNASSESSED —
-  including one whose first two hops are both signed off. Candidate primary sources for
-  all three were found and written up in
-  [`data/disease_edge_proposals.md`](data/disease_edge_proposals.md), and **not signed**.
-  Two reasons. A path the system still refuses to assert *because one hop is unsourced* is
-  the clearest thing this project does, and sourcing the edges to strengthen a demo would
-  blunt it. And the best candidate for NF-κB (Sha 1995) is p50-specific while the Afzelin
-  evidence upstream of it is pathway-general — signing it would make the edge more precise
-  than its own upstream evidence. No sign-off is recorded that the curator has not
-  actually done.
-- **Two signed rows have no PMID** (ev5, ev6): plant-occurrence records signed by an early
-  curation pass. `verify.py` asserts they are exactly those two, so a third cannot appear
-  unnoticed.
-- **Three sign-offs were recorded retrospectively** (palmatine, piperine, ferulic acid) on
-  the curator's written instruction, and are marked as such in the source database.
-- **Species coverage is uneven.** 53 of 76 plant names come from the source catalogue
-  rather than the curated species table; the flag `in_main_species_table` records which.
-  15 signed compounds have no plant listed at all.
-- **Only 7 Claim nodes exist** for 26 signed compounds, so most sign-offs live at the
-  evidence level rather than the claim level.
-- **This is a slice, not the whole database** — the compounds that carry a human decision,
-  their evidence, and the leads derived from them.
+- Three target-to-disease links have no paper behind them, so chains through them stay
+  "not assessed". I have not signed them yet; candidates are in
+  [`data/disease_edge_proposals.md`](data/disease_edge_proposals.md).
+- This is a slice of a larger curation database. Data licences for NMPPDB and ANPDB are
+  unchecked.
 
 ## Disclosures
 
@@ -285,8 +267,9 @@ non-zero if any claim has gone stale.
   pre-existing data, reused here and disclosed as such.
 - The Relate store, the loader, the agent, the interface, the MCP server and the tooling
   in this repository were built on or after **11 November 2026**.
-- **AI use:** built with Claude Science under my direction. Every evidence sign-off in the
-  graph is mine.
+- **AI use:** built with Claude Science under my direction. The evidence comes from my own
+  pre-existing curation database. 21 of the 27 signed rows carry my sign-off; the other 6
+  are marked as earlier passes, and I read ev1 to ev4.
 - The compound set derives from NMPPDB and was cross-referenced against ANPDB; the
   embedded engine is Relate (Apache-2.0) and `web/vendor/relate-wasm/` is the unmodified
   npm package, vendored so the browser page works offline. **Licensing of the underlying
