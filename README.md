@@ -23,13 +23,10 @@ build.
 
 ![Four evidence statuses at once: green signed off against a primary paper, amber disputed, red reviewed and rejected, grey dashed an untested prediction](docs/screenshots/graph_view.svg)
 
-<!-- LIVE: https://adeyinkadd.github.io/nigerian-evidence-graph/ once Pages is enabled -->
-<!-- VIDEO: two-minute walkthrough goes here once recorded; script in docs/video_script.md -->
 
 **[Run it in your browser](https://adeyinkadd.github.io/nigerian-evidence-graph/)** — the
 same graph on Relate's WebAssembly build: 524 nodes and 779 relationships rebuilt in the
-tab in about four seconds, with a live Cypher box and no backend at all. *(Live once
-Pages is enabled in the repository settings; `python serve.py` then
+tab in about four seconds, with a live Cypher box and no backend at all. *(`python serve.py` then
 `http://127.0.0.1:8000/wasm/` runs the identical page locally.)*
 
 ## Quickstart
@@ -146,6 +143,15 @@ Top row: **Afzelin → NF-κB, 26 leads**. One sign-off, made once, in August, i
 twenty-six downstream hypotheses. `python run_demo.py` retracts it on a throwaway copy and
 shows all 26 turn UNSUPPORTED — which is the whole argument for tagging evidence in the
 first place. You cannot see that in a spreadsheet.
+
+## How it uses Relate
+
+- **Mode:** single file
+- **Why this mode:** the graph's value is that it travels with its provenance, so a 712 KB
+  store you can commit and open in-process, with no server or setup, is the right shape.
+- **What the graph models:** species, compounds, targets and diseases, linked by evidence
+  rows (PMID, curator, date) and untested hypotheses, with every link's status computed at
+  query time.
 
 ## Why Relate
 
