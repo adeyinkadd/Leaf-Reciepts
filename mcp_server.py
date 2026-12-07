@@ -3,6 +3,7 @@
 
     pip install -r requirements-mcp.txt
     python mcp_server.py                 # stdio transport
+    python mcp_server.py --print-config  # config block with your paths filled in
 
 Claude Desktop / any MCP client config:
 
@@ -23,6 +24,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+if "--print-config" in sys.argv:
+    import json
+    print(json.dumps({"mcpServers": {"nigerian-evidence-graph": {
+        "command": sys.executable,
+        "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=2))
+    sys.exit(0)
 
 try:
     # MCP SDK 2.x. In 1.x the same class was called FastMCP.

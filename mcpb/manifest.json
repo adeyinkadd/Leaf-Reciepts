@@ -1,0 +1,71 @@
+{
+  "manifest_version": "0.4",
+  "name": "nigerian-evidence-graph",
+  "display_name": "Nigerian Evidence Graph",
+  "version": "1.0.0",
+  "description": "Evidence-tagged graph of Nigerian medicinal-plant compounds and their targets. Every answer carries its evidence status; untested predictions are never reported as findings.",
+  "long_description": "Query a curated slice of a Nigerian medicinal-plant compound-target database stored in an embedded Relate graph. Each link is tagged VERIFIED, DISPUTED, REJECTED, INCONCLUSIVE, UNASSESSED or HYPOTHESIS, computed at query time from the evidence rows behind it. Hypotheses come back with an explicit refusal to state them as fact.",
+  "author": {
+    "name": "David Adeyinka",
+    "url": "https://github.com/adeyinkadd"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adeyinkadd/nigerian-evidence-graph"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "uv",
+    "entry_point": "mcp_server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "mcp_server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Find a plant, compound, target or disease by name, gene symbol or NMPC id."
+    },
+    {
+      "name": "check_link",
+      "description": "Does this compound act on this target? Returns the evidence status and rows."
+    },
+    {
+      "name": "find_paths",
+      "description": "Paths between two entities, each tagged by its weakest hop."
+    },
+    {
+      "name": "explain_hypothesis",
+      "description": "Explain an untested hypothesis and why it cannot be stated as fact."
+    },
+    {
+      "name": "what_depends_on",
+      "description": "What conclusions rest on a given evidence row or link."
+    },
+    {
+      "name": "simulate_retraction",
+      "description": "What changes if a piece of evidence were retracted."
+    },
+    {
+      "name": "load_bearing_links",
+      "description": "Links whose loss would downgrade the most conclusions."
+    },
+    {
+      "name": "graph_summary",
+      "description": "Counts and scope of the graph."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ]
+  }
+}

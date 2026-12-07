@@ -1,0 +1,9 @@
+[project]
+name = "nigerian-evidence-graph"
+version = "1.0.0"
+description = "Evidence-tagged knowledge graph of Nigerian medicinal-plant compounds, served over MCP."
+requires-python = ">=3.10"
+dependencies = [
+    "relate-db==1.4.0",
+    "mcp==2.3.0",
+]

@@ -208,8 +208,12 @@ agrees with the Python rules.
 
 ```bash
 pip install -r requirements-mcp.txt
-python mcp_server.py
+python mcp_server.py                  # stdio server
+python mcp_server.py --print-config   # Claude Desktop config with your paths filled in
 ```
+
+For a double-click install in Claude Desktop, build the extension with
+`tools/build_mcpb.sh` (needs Node) and open `dist/nigerian-evidence-graph.mcpb`.
 
 Eight tools: `search`, `check_link`, `find_paths`, `explain_hypothesis`, `what_depends_on`,
 `simulate_retraction`, `load_bearing_links`, `graph_summary`. Each returns the evidence status alongside the
