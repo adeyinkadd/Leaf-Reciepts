@@ -1,8 +1,10 @@
-# Nigerian medicinal-plant evidence graph
+# Leaf Receipts
+
+*A Nigerian medicinal-plant evidence graph.*
 
 [![clone-and-run](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml)
 
-**A research agent that will not tell you something is true when nobody has checked it.**
+**Plant medicine databases are flat tables where proven facts and computer guesses look the same. Leaf Receipts keeps every link's evidence and signer, so people and AI can trust what they pull.**
 
 Natural-product databases are full of claims that look identical in a table and are not
 remotely equivalent: a finding someone read in a primary paper, a mention in a review
@@ -21,12 +23,14 @@ whole database is one 712 KB file committed to this repository — no server, no
 cloud instance — and the same graph also runs in a browser tab on Relate's WebAssembly
 build.
 
+![Leaf Receipts in the browser: a signed-off link shown with its PMID and the name of the person who checked it](docs/screenshots/02_verified_with_pmid.png)
+
 ![Four evidence statuses at once: green signed off against a primary paper, amber disputed, red reviewed and rejected, grey dashed an untested prediction](docs/screenshots/graph_view.svg)
 
 
 **[Run it in your browser](https://adeyinkadd.github.io/nigerian-evidence-graph/)** — the
 same graph on Relate's WebAssembly build: 524 nodes and 779 relationships rebuilt in the
-tab in about four seconds, with a live Cypher box and no backend at all. *(`python serve.py` then
+tab in about three seconds, with a live Cypher box and no backend at all. *(`python serve.py` then
 `http://127.0.0.1:8000/wasm/` runs the identical page locally.)*
 
 ## Quickstart
@@ -145,22 +149,35 @@ first place. You cannot see that in a spreadsheet.
 
 ## How it uses Relate
 
-- **Mode:** single file
-- **Why this mode:** the graph's value is that it travels with its provenance, so a 712 KB
-  store you can commit and open in-process, with no server or setup, is the right shape.
-- **What the graph models:** species, compounds, targets and diseases, linked by evidence
-  rows (PMID, curator, date) and untested hypotheses, with every link's status computed at
-  query time.
-
-## Why Relate
-
-The deployment story is usually the hard part of sharing a curated scientific graph: a
-server to run, credentials to hand out, a dump to restore. Relate's single-file store
-removes it entirely. `data/nigerian_kg.rl` is 712 KB, lives in the repo, and opens
-read-only in-process — so the demo, the web interface, the MCP server and the test suite
-all open the same file with no coordination and no setup. The WebAssembly build extends
-that to a browser tab with no backend at all. For a graph whose value is that it travels
-with its provenance, "the database is a file you can commit" is the right shape.
+- **Mode:** single file. The whole graph is `data/nigerian_kg.rl`, 712 KB, committed to
+  this repository.
+- **Why this mode:** the graph's value is that it travels with its provenance. A store you
+  can commit and open in-process needs no server, credentials or restore step, and a
+  persistent file keeps the evidence after the app stops.
+- **What the graph models:** seven node types and 524 nodes in all: Species, Compound,
+  Target, Disease, Evidence, Claim and Hypothesis. Evidence rows carry the PMID, curator
+  and date. Untested predictions are separate Hypothesis nodes, so a guess never sits in
+  the same place as a finding.
+- **One file, five ways to open it:**
+  - `run_demo.py` answers seven questions offline.
+  - `serve.py` runs the local web interface.
+  - `mcp_server.py` exposes 8 tools to an AI assistant, and `tools/build_mcpb.sh`
+    packages it as a one-file Claude Desktop extension.
+  - The browser build rebuilds the same graph in a tab on `@relate/relate-wasm`, with a
+    live Cypher box and no backend.
+  - The test suite and CI open it on Linux, macOS and Windows.
+- **What Relate does for us:**
+  - Cypher queries over plants, compounds, targets and evidence.
+  - Traversal for paths from plant to disease, where each path takes the status of its
+    weakest hop.
+  - Dependency queries, such as what rests on a signed link, and a retraction simulation
+    that runs on a throwaway copy of the store.
+- **What Relate does not do:** the evidence statuses (VERIFIED, DISPUTED, REJECTED,
+  INCONCLUSIVE, UNASSESSED, HYPOTHESIS) are our rules, in `evidence_graph/core.py`. They
+  are computed at query time from the evidence rows, not stored. The browser page uses
+  tags computed once by those rules, and `verify.py` checks the two still agree.
+- **Versions:** `relate-db==1.4.0` in Python. The WebAssembly package is vendored
+  unmodified, under Apache-2.0.
 
 ## Where the data lives
 
