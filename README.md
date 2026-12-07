@@ -63,8 +63,7 @@ data/nigerian_kg.rl   the Relate store - one file, 712 KB, committed
 web/                  the local interface; web/wasm/ is the browser build
 tools/                export, load, browser-bundle and figure builders
 tests/                the clone-and-run promise, as tests
-docs/screenshots/     the figure above, plus captioned Devpost assets
-docs/video_script.md  a timed two-minute script
+docs/screenshots/     the figure above, plus screenshots of the interfaces
 ```
 
 ## The six tags
