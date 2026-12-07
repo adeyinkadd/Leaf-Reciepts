@@ -86,9 +86,12 @@ def check_link(compound: str, target: str) -> dict:
         "evidence_rows": [{"evidence_id": e["evidence_id"], "status": e["assessment"],
                            "study_type": e["study_type"], "pmid": e["pmid"],
                            "finding": e["key_finding"]} for e in card["evidence"]],
-        "paths": [{"chain": " -> ".join(p["labels"]), "status": p["tag"],
-                   "hops": [{"hop": h["kind"], "status": h["tag"], "why": h["reason"]}
-                            for h in p["hops"]]} for p in card["paths"]],
+        # With no compound-to-target link there is no chain to report: the template
+        # path would only show a break and read as a weak lead.
+        "paths": [] if card["tag"] is None else [
+            {"chain": " -> ".join(p["labels"]), "status": p["tag"],
+             "hops": [{"hop": h["kind"], "status": h["tag"], "why": h["reason"]}
+                      for h in p["hops"]]} for p in card["paths"]],
         "dependent_leads": len(card["dependents"]),
         "note": NOTE,
     }
