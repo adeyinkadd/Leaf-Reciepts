@@ -1,5 +1,7 @@
 # Leaf Receipts
 
+<img src="docs/logo/leaf_receipts_logo.svg" alt="Leaf Receipts: a smiling leaf holding a receipt with a check mark" width="220">
+
 *A Nigerian medicinal-plant evidence graph.*
 
 [![clone-and-run](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml)

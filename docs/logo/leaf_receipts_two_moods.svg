@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330"><rect width="760" height="330" fill="#FFFFFF"/><g><ellipse cx="190" cy="196" rx="62" ry="7" fill="#000" opacity="0.08"/>
+<path d="M190 22 C262 40 288 118 190 192 C92 118 118 40 190 22 Z" fill="#2DB76B" stroke="#0A5C38" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190 34 C197 20 208 14 220 14" fill="none" stroke="#0A5C38" stroke-width="4" stroke-linecap="round"/>
+<path d="M190 40 L190 66 M190 66 L174 54 M190 66 L206 54" fill="none" stroke="#0E8A4F" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="166" cy="108" rx="8" ry="10" fill="#04342C"/><ellipse cx="214" cy="108" rx="8" ry="10" fill="#04342C"/>
+<circle cx="169" cy="104" r="3" fill="#fff"/><circle cx="217" cy="104" r="3" fill="#fff"/>
+<ellipse cx="150" cy="124" rx="9" ry="6" fill="#F4A6B8" opacity=".85"/><ellipse cx="230" cy="124" rx="9" ry="6" fill="#F4A6B8" opacity=".85"/>
+<path d="M178 122 Q190 136 202 122" fill="none" stroke="#04342C" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="118" cy="132" r="11" fill="#2DB76B" stroke="#0A5C38" stroke-width="3"/>
+<path d="M126 140 L142 148" stroke="#0A5C38" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="172" cy="194" rx="13" ry="7" fill="#0E8A4F" stroke="#0A5C38" stroke-width="3"/>
+<ellipse cx="208" cy="194" rx="13" ry="7" fill="#0E8A4F" stroke="#0A5C38" stroke-width="3"/>
+<path d="M206 136 H254 V190 L248 184 L242 190 L236 184 L230 190 L224 184 L218 190 L212 184 L206 190 Z" fill="#fff" stroke="#0A5C38" stroke-width="3" stroke-linejoin="round"/><path d="M215 154 L223 162 L243 142" fill="none" stroke="#0E8A4F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 174 H240" stroke="#B4B2A9" stroke-width="3" stroke-linecap="round"/>
+<circle cx="262" cy="152" r="11" fill="#2DB76B" stroke="#0A5C38" stroke-width="3"/></g><g transform="translate(380,0)"><ellipse cx="190" cy="196" rx="62" ry="7" fill="#000" opacity="0.08"/>
+<path d="M190 22 C262 40 288 118 190 192 C92 118 118 40 190 22 Z" fill="#2DB76B" stroke="#0A5C38" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190 34 C197 20 208 14 220 14" fill="none" stroke="#0A5C38" stroke-width="4" stroke-linecap="round"/>
+<path d="M190 40 L190 66 M190 66 L174 54 M190 66 L206 54" fill="none" stroke="#0E8A4F" stroke-width="3" stroke-linecap="round"/>
+<path d="M154 98 L176 88 M226 98 L204 88" stroke="#04342C" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="166" cy="110" rx="8" ry="10" fill="#04342C"/><ellipse cx="214" cy="110" rx="8" ry="10" fill="#04342C"/>
+<circle cx="169" cy="106" r="3" fill="#fff"/><circle cx="217" cy="106" r="3" fill="#fff"/>
+<ellipse cx="150" cy="126" rx="9" ry="6" fill="#F4A6B8" opacity=".6"/><ellipse cx="230" cy="126" rx="9" ry="6" fill="#F4A6B8" opacity=".6"/>
+<path d="M176 132 Q183 124 190 132 Q197 140 204 132" fill="none" stroke="#04342C" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M262 74 Q270 90 262 98 Q254 90 262 74 Z" fill="#9FD0EB" stroke="#378ADD" stroke-width="3"/>
+<circle cx="118" cy="132" r="11" fill="#2DB76B" stroke="#0A5C38" stroke-width="3"/>
+<path d="M126 140 L142 148" stroke="#0A5C38" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="172" cy="194" rx="13" ry="7" fill="#0E8A4F" stroke="#0A5C38" stroke-width="3"/>
+<ellipse cx="208" cy="194" rx="13" ry="7" fill="#0E8A4F" stroke="#0A5C38" stroke-width="3"/>
+<path d="M206 136 H254 V190 L248 184 L242 190 L236 184 L230 190 L224 184 L218 190 L212 184 L206 190 Z" fill="#fff" stroke="#888780" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/><text x="230" y="176" text-anchor="middle" font-size="38" font-weight="bold" fill="#888780" font-family="DejaVu Sans, Arial, sans-serif">?</text>
+<circle cx="262" cy="152" r="11" fill="#2DB76B" stroke="#0A5C38" stroke-width="3"/></g><text x="190" y="240" text-anchor="middle" font-size="22" font-weight="bold" fill="#04342C" font-family="DejaVu Sans, Arial, sans-serif">Verified</text><text x="190" y="264" text-anchor="middle" font-size="13" fill="#5F5E5A" font-family="DejaVu Sans, Arial, sans-serif">Signed receipt, study named</text><text x="570" y="240" text-anchor="middle" font-size="22" font-weight="bold" fill="#04342C" font-family="DejaVu Sans, Arial, sans-serif">Only a guess</text><text x="570" y="264" text-anchor="middle" font-size="13" fill="#5F5E5A" font-family="DejaVu Sans, Arial, sans-serif">No receipt, so no claim</text></svg>
