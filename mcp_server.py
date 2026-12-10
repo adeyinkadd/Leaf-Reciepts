@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import os
 import sys
+import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -49,14 +50,15 @@ mcp = MCPServer("nigerian-evidence-graph",
                               "medicinal-plant compounds. Never report a "
                               "HYPOTHESIS result as a finding."))
 
-_G = None
+_LOCAL = threading.local()
 
 
 def g():
-    global _G
-    if _G is None:
-        _G = Graph()
-    return _G
+    # Relate connections belong to the thread that opened them, and the server runs
+    # each tool call on a worker thread, so every thread opens its own read-only one.
+    if getattr(_LOCAL, "graph", None) is None:
+        _LOCAL.graph = Graph(read_only=True)
+    return _LOCAL.graph
 
 
 NOTE = ("Tags: VERIFIED (a human signed off a primary source) | DISPUTED | REJECTED | "

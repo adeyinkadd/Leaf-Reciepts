@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import atexit
 import os
+import threading
 import weakref
 from pathlib import Path as _FsPath
 
@@ -141,6 +142,7 @@ class Graph:
                 "Relate store not found at %s. Rebuild it with:\n"
                 "    python tools/load_relate.py" % path)
         self.path = path
+        self._lock = threading.RLock()
         self.conn = relate.connect(path, read_only=read_only)
         _OPEN.add(self)
 
@@ -160,7 +162,8 @@ class Graph:
         self.close()
 
     def q(self, cypher, params=None):
-        return [dict(r) for r in self.conn.execute(cypher, params or {})]
+        with self._lock:
+            return [dict(r) for r in self.conn.execute(cypher, params or {})]
 
     def counts(self):
         nodes = {r["l"]: r["c"] for r in
