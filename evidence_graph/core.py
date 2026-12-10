@@ -204,7 +204,53 @@ class Graph:
         rows.sort(key=lambda r: ((r["name"] or "").lower() != t,
                                  not (r["name"] or "").lower().startswith(t),
                                  len(r["name"] or "")))
+        if not rows:
+            rows = self._search_loose(t)
         return rows[:limit]
+
+    # Common spellings people use that differ from the stored names.
+    ALIASES = {"maob": "monoamine oxidase b", "maoa": "monoamine oxidase",
+               "cb1": "cnr1", "cb2": "cnr2"}
+
+    @staticmethod
+    def _norm(x):
+        return "".join(ch for ch in (x or "").lower() if ch.isalnum())
+
+    def _search_loose(self, t):
+        """Fallback when a plain substring search finds nothing: ignore case,
+        spaces and punctuation ('MAO-B' = 'MAOB'), accept a one-letter suffix on a
+        compound name ('Biochanin A' = 'Biochanin'), and a few well-known aliases."""
+        q = self._norm(t)
+        alias = self.ALIASES.get(q)
+        q = self._norm(alias or q)
+        if not q:
+            return []
+        rows = self.q("""
+            MATCH (n)
+            WHERE (n:Compound OR n:Species OR n:Target OR n:Disease)
+            RETURN n.key AS key, labels(n)[0] AS label,
+                   coalesce(n.display_name, n.name) AS name,
+                   n.gene_symbol AS gene_symbol, n.role AS role
+        """)
+        hits = []
+        for r in rows:
+            names = [self._norm(r["name"]), self._norm(r["gene_symbol"])]
+            for nm in names:
+                if not nm:
+                    continue
+                if alias:
+                    # an alias names one specific protein: exact match only, so
+                    # MAO-A can never fall through to MAO-B
+                    if nm == q or nm == self._norm(t):
+                        hits.append(r)
+                        break
+                    continue
+                if nm == q or q in nm or (r["label"] == "Compound" and len(nm) >= 5
+                                          and q.startswith(nm) and len(q) - len(nm) <= 1):
+                    hits.append(r)
+                    break
+        hits.sort(key=lambda r: (self._norm(r["name"]) != q, len(r["name"] or "")))
+        return hits
 
     def resolve(self, term, label=None):
         if not term:
@@ -383,6 +429,21 @@ class Graph:
         """F: one card - tag, reason, evidence rows, citations, hop-by-hop paths."""
         ckey = self.resolve(compound, "Compound")
         tkey = self.resolve(target, "Target")
+        if ckey and tkey and not self.node(target):
+            # Several nodes can share one name or gene symbol (e.g. MAO-B). Use the
+            # one that actually has the strongest link to this compound.
+            rank = {"VERIFIED": 6, "DISPUTED": 5, "INCONCLUSIVE": 4, "REJECTED": 3,
+                    "UNASSESSED": 2, "HYPOTHESIS": 1}
+            qn = self._norm(target)
+            same = {qn, self._norm(self.ALIASES.get(qn, ""))} - {""}
+            cands = [tkey]
+            for h in self.search(target, limit=50) + self._search_loose(target):
+                # only nodes that are the same protein under this name or gene symbol
+                if (h["label"] == "Target" and h["key"] not in cands
+                        and (self._norm(h["name"]) in same or self._norm(h["gene_symbol"]) in same)):
+                    cands.append(h["key"])
+            if len(cands) > 1:
+                tkey = max(cands, key=lambda k: rank.get(self.hop_compound_target(ckey, k).tag, 0))
         if not ckey or not tkey:
             missing = ("compound %r" % compound) if not ckey else ("target %r" % target)
             return {"error": "could not find %s in the graph" % missing}
