@@ -4,7 +4,7 @@
 
 *A Nigerian medicinal-plant evidence graph.*
 
-[![clone-and-run](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/adeyinkadd/nigerian-evidence-graph/actions/workflows/ci.yml)
+[![clone-and-run](https://github.com/adeyinkadd/Leaf-Reciepts/actions/workflows/ci.yml/badge.svg)](https://github.com/adeyinkadd/Leaf-Reciepts/actions/workflows/ci.yml)
 
 **Plant medicine databases are flat tables where proven facts and computer guesses look the same. Leaf Receipts keeps every link's evidence and signer, so people and AI can trust what they pull.**
 
@@ -30,7 +30,7 @@ build.
 ![Four evidence statuses at once: green signed off against a primary paper, amber disputed, red reviewed and rejected, grey dashed an untested prediction](docs/screenshots/graph_view.svg)
 
 
-**[Run it in your browser](https://adeyinkadd.github.io/nigerian-evidence-graph/)** — the
+**[Run it in your browser](https://adeyinkadd.github.io/Leaf-Reciepts/)** — the
 same graph on Relate's WebAssembly build: 524 nodes and 779 relationships rebuilt in the
 tab in about three seconds, with a live Cypher box and no backend at all. *(`python serve.py` then
 `http://127.0.0.1:8000/wasm/` runs the identical page locally.)*
