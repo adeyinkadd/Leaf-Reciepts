@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 from evidence_graph import Graph, STRENGTH          # noqa: E402
 from evidence_graph import llm, questions, report   # noqa: E402
 from evidence_graph.impact import simulate_rejection  # noqa: E402
+from evidence_graph.cypher_paths import disagreements, weakest_hop_paths  # noqa: E402
 
 EXPECTED_NODES = {"Compound": 101, "Species": 76, "Target": 75, "Disease": 3,
                   "Evidence": 156, "Claim": 7, "Hypothesis": 106}
@@ -35,6 +36,7 @@ EXPECTED_VERIFIED_EVIDENCE = 28      # 27 human-signed rows + 1 inherited by sup
 EXPECTED_HUMAN_SIGNED = 27
 EXPECTED_ANCHORS = 26
 EXPECTED_PROPOSED_HYPOTHESES = 106
+EXPECTED_PATHS = 257
 AFZELIN, NFKB = "compounds:2", "target:1"
 EXPECTED_AFZELIN_DEPENDENTS = 26
 REJECTED_COMPOUNDS = ("candidate_pool:77", "candidate_pool:78")
@@ -132,6 +134,11 @@ def run_checks(g):
 
     check("every plant-to-disease path is capped by its unsourced disease hop",
           disease_paths_capped(g))
+
+    check("the weakest-hop Cypher query tags all %d paths from a plant exactly as "
+          "the Python rules do; Olax mannii -> Afzelin -> NF-kB reads UNASSESSED and "
+          "none of the %d is all-VERIFIED" % (EXPECTED_PATHS, EXPECTED_PATHS),
+          cypher_weakest_hop(g))
 
     check("this build runs on %s" % platform.platform(terse=True),
           lambda: (True, "%s %s, python %s"
@@ -361,6 +368,20 @@ def no_rejected_basis(g):
             n += count(g, "MATCH (c:Compound)-[:SUBJECT_OF]->(h:Hypothesis) "
                           "WHERE c.key = '%s' RETURN count(h) AS c" % k)
         return (n == 0, "hypotheses touching a rejected compound: %d" % n)
+    return fn
+
+
+def cypher_weakest_hop(g):
+    def fn():
+        rows = weakest_hop_paths(g)
+        bad = disagreements(g, rows)
+        olax = [r for r in rows if r["plant"] == "Olax mannii" and r["target"] == "NF-kB"]
+        ok = (len(rows) == EXPECTED_PATHS and not bad
+              and not any(r["asserted"] for r in rows)
+              and olax and all((r["plant_hop"], r["target_hop"], r["path_tag"])
+                               == ("VERIFIED", "VERIFIED", "UNASSESSED") for r in olax))
+        return ok, ("%d paths, every hop and path tag agrees, 0 asserted" % len(rows) if ok
+                    else "%d paths, disagreements: %s" % (len(rows), bad[:3]))
     return fn
 
 

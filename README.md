@@ -60,11 +60,13 @@ claim and exits non-zero if any has gone stale.
 ```
 run_demo.py           the seven questions, offline
 serve.py              local web interface: claim checker, paths, colour-coded graph view
-verify.py             checks every claim this README makes - 36 of them
+verify.py             checks every claim this README makes - 37 of them
+weakest_hop.py        the weakest-hop rule as one Cypher query, run by Relate
 add_evidence.py       one-command curator loop, writes to a throwaway copy
 mcp_server.py         the graph as MCP tools for an assistant
-evidence_graph/       core.py (graph access + tagging), impact.py, questions.py,
-                      report.py, llm.py
+evidence_graph/       core.py (graph access + tagging), cypher_paths.py, impact.py,
+                      questions.py, report.py, llm.py
+cypher/               weakest_hop.cypher - plant to disease, tagged in one query
 data/nigerian_kg.rl   the Relate store - one file, 712 KB, committed
 web/                  the local interface; web/wasm/ is the browser build
 tools/                export, load, browser-bundle and figure builders
@@ -132,7 +134,7 @@ and never allowed to produce a VERIFIED tag.
 | Evidence that is actually literature | **49** of 156 rows |
 | Untested leads carried, and labelled as such | **106** |
 | Leads resting on one single signed link | **26** |
-| Claims this README makes that `verify.py` checks | **36** |
+| Claims this README makes that `verify.py` checks | **37** |
 
 ### The killer query
 
@@ -148,6 +150,33 @@ Top row: **Afzelin → NF-κB, 26 leads**. One sign-off, made once, in August, i
 twenty-six downstream hypotheses. `python run_demo.py` retracts it on a throwaway copy and
 shows all 26 turn UNSUPPORTED — which is the whole argument for tagging evidence in the
 first place. You cannot see that in a spreadsheet.
+
+### The weakest hop, in one Cypher query
+
+```bash
+python weakest_hop.py Olax
+```
+
+[`cypher/weakest_hop.cypher`](cypher/weakest_hop.cypher) walks every plant → compound →
+target → disease path in the graph and tags it inside Relate. Each hop's tag is computed
+from its evidence rows, claims and hypotheses in the query itself, and the path takes its
+weakest hop:
+
+```cypher
+WITH s, c, t, d, plant_hop, target_hop, disease_hop, strength,
+     [x IN [plant_hop, target_hop, disease_hop] WHERE x IS NOT NULL] AS hops
+WITH s, c, t, d, plant_hop, target_hop, disease_hop, strength,
+     reduce(w = hops[0], x IN hops |
+            CASE WHEN strength[x] < strength[w] THEN x ELSE w END) AS path_tag
+```
+
+It returns 257 paths. *Olax mannii* → Afzelin → NF-κB comes back VERIFIED, VERIFIED, then
+UNASSESSED at the disease hop, so the path reads UNASSESSED and is not asserted. None of
+the 257 is all-VERIFIED yet: most plant occurrences come from a species listing nobody
+has reviewed, and the three disease edges are unsigned. `verify.py` checks that
+the query and the Python rules in `evidence_graph/core.py` agree on every hop of every
+path, and `tests/test_weakest_hop.py` runs the same file on the WebAssembly build and gets
+the same 257 rows.
 
 ## How it uses Relate
 
@@ -171,12 +200,15 @@ first place. You cannot see that in a spreadsheet.
 - **What Relate does for us:**
   - Cypher queries over plants, compounds, targets and evidence.
   - Traversal for paths from plant to disease, where each path takes the status of its
-    weakest hop.
+    weakest hop, computed in one query (`cypher/weakest_hop.cypher`): `CALL` subqueries
+    tag each hop from its evidence rows, and `reduce` picks the weakest.
   - Dependency queries, such as what rests on a signed link, and a retraction simulation
     that runs on a throwaway copy of the store.
-- **What Relate does not do:** the evidence statuses (VERIFIED, DISPUTED, REJECTED,
-  INCONCLUSIVE, UNASSESSED, HYPOTHESIS) are our rules, in `evidence_graph/core.py`. They
-  are computed at query time from the evidence rows, not stored. The browser page uses
+- **Where the rules live:** the evidence statuses (VERIFIED, DISPUTED, REJECTED,
+  INCONCLUSIVE, UNASSESSED, HYPOTHESIS) are our rules. They are written twice, in Python
+  (`evidence_graph/core.py`) and as Cypher (`cypher/weakest_hop.cypher`), and `verify.py`
+  holds the two to the same answer. Either way they are computed at query time from the
+  evidence rows, not stored. The browser page uses
   tags computed once by those rules, and `verify.py` checks the two still agree.
 - **Versions:** `relate-db==1.4.0` in Python. The WebAssembly package is vendored
   unmodified, under Apache-2.0.
@@ -269,7 +301,7 @@ Guided mode is the default and needs no model at all.
 python verify.py
 ```
 
-36 claims. Every number above, every demo answer, the browser bundle's agreement with the
+37 claims. Every number above, every demo answer, the browser bundle's agreement with the
 Python rules, the web API, and the safety properties — "no VERIFIED compound-to-target row
 exists without a PMID and a named signer", "no hypothesis is built on a rejected compound",
 "a VERIFIED row is never inherited across a different compound or target". It exits
