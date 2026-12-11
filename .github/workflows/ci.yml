@@ -12,8 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.13"]
+        include:
+          # macos-latest (macos-26-arm64) left this job queued until it was cancelled
+          # with no step run, three times in a row. One macOS job, on the previous
+          # image, where machines are free.
+          - os: macos-15
+            python: "3.13"
     steps:
       - uses: actions/checkout@v4
 
