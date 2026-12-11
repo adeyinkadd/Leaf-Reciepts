@@ -48,11 +48,17 @@ def test_cypher_agrees_with_python_rules(g):
     assert disagreements(g, rows) == []
 
 
-def test_olax_chain_is_capped_by_its_disease_hop(g):
+def test_olax_chain_follows_its_disease_hop(g):
+    """Both Afzelin chains have two VERIFIED hops. The signed disease edge carries one
+    of them to VERIFIED; the unsigned one still caps its path at UNASSESSED."""
     rows = weakest_hop_paths(g, "Olax")
     afzelin = [r for r in rows if r["target"] == "NF-kB"]
-    assert afzelin and all(r["plant_hop"] == "VERIFIED" and r["target_hop"] == "VERIFIED"
-                           and r["path_tag"] == "UNASSESSED" for r in afzelin)
+    assert len(afzelin) == 2
+    assert all(r["plant_hop"] == "VERIFIED" and r["target_hop"] == "VERIFIED"
+               for r in afzelin)
+    by_disease = {r["disease"]: r for r in afzelin}
+    assert by_disease["chronic myelogenous leukemia"]["path_tag"] == "VERIFIED"
+    assert by_disease["inflammation"]["path_tag"] == "UNASSESSED"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs Node for the WASM build")

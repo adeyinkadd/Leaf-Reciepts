@@ -97,7 +97,7 @@ UNASSESSED, not VERIFIED. Only an all-VERIFIED path is asserted.
 | Q1 | Does Biochanin A inhibit MAO-B? | **VERIFIED** — PMID 28069007, IC50 0.003 µg/mL, 38-fold selective over MAO-A; signed off 2026-09-17 |
 | Q2 | Is beta-amyrin's CB1 mechanism settled? | **DISPUTED** — 2 signed rows support, 1 refutes; both are printed |
 | Q3 | Does genistein inhibit MAO-B? | **HYPOTHESIS** — refused, with the reason, and with the adjacent fact that genistein→MAO-**A** *is* verified and does not transfer |
-| Q4 | What can *Olax mannii* treat? | **UNASSESSED** — the chemistry hops are verified, the target-to-disease hop is unsourced, so the path is capped |
+| Q4 | What can *Olax mannii* treat? | **VERIFIED** to chronic myelogenous leukemia, every hop signed off; **UNASSESSED** to inflammation, where the disease hop is unsigned |
 | Q5 | Which compound had its identity corrected? | Lupeol — the catalogue entry pointed at the wrong PubChem CID |
 | Q6 | Does (±)-catechin inhibit arginase? | **REJECTED** — the cited paper tested the (+) enantiomer, not the racemate |
 | Q7 | What falls over if a verified link is wrong? | 26 proposed leads hang off Afzelin→NF-κB alone |
@@ -135,6 +135,8 @@ and never allowed to produce a VERIFIED tag.
 | Evidence that is actually literature | **49** of 156 rows |
 | Untested leads carried, and labelled as such | **106** |
 | Leads resting on one single signed link | **26** |
+| Disease edges signed off | **1** of 3 |
+| Paths asserted end to end | **1** of 257 |
 | Claims this README makes that `verify.py` checks | **37** |
 
 ### The killer query
@@ -171,10 +173,11 @@ WITH s, c, t, d, plant_hop, target_hop, disease_hop, strength,
             CASE WHEN strength[x] < strength[w] THEN x ELSE w END) AS path_tag
 ```
 
-It returns 257 paths. *Olax mannii* → Afzelin → NF-κB comes back VERIFIED, VERIFIED, then
-UNASSESSED at the disease hop, so the path reads UNASSESSED and is not asserted. None of
-the 257 is all-VERIFIED yet: most plant occurrences come from a species listing nobody
-has reviewed, and the three disease edges are unsigned. `verify.py` checks that
+It returns 257 paths. Exactly one of them is all-VERIFIED and asserted: *Olax mannii* →
+Afzelin → NF-κB → chronic myelogenous leukemia, every hop signed off against a primary
+paper. The same chain to *inflammation* stops at UNASSESSED, because that disease edge is
+still unsigned. The other 255 are capped lower: most plant occurrences come from a species
+listing nobody has reviewed, and most compound-to-target links are predictions. `verify.py` checks that
 the query and the Python rules in `evidence_graph/core.py` agree on every hop of every
 path, and `tests/test_weakest_hop.py` runs the same file on the WebAssembly build and gets
 the same 257 rows.
@@ -291,9 +294,10 @@ python sign_disease_link.py --target "NF-kB" --disease "chronic myelogenous leuk
     --pmid 9531535 --finding "..." --signed-by "your name"
 ```
 
-The three target-to-disease edges start unsigned, which is what caps every plant-to-disease
-path at UNASSESSED. This writes the paper and the signer onto the edge and prints every
-path through it before and after. Only an edge carrying both a PMID and a named signer
+The three target-to-disease edges started unsigned, which capped every plant-to-disease
+path at UNASSESSED. One is now signed: NF-κB → chronic myelogenous leukemia, against
+PMID 9531535. This writes the paper and the signer onto the edge and prints every path
+through it before and after. Only an edge carrying both a PMID and a named signer
 reads VERIFIED, in the Python rules and in the Cypher query alike. Like `add_evidence.py`
 it writes to a throwaway copy unless you pass `--in-place`, which also records the
 sign-off in `data/disease_signoffs.csv`; the loader and the browser bundle apply that
@@ -325,10 +329,14 @@ non-zero if any claim has gone stale.
 
 ## Honest limitations
 
-- Three target-to-disease links have no paper behind them, so chains through them stay
-  "not assessed". I have not signed them yet; candidates are in
+- Two of the three target-to-disease links still have no paper behind them, so chains
+  through them stay "not assessed". Candidates are in
   [`data/disease_edge_proposals.md`](data/disease_edge_proposals.md), and
   `sign_disease_link.py` records a sign-off once the paper has been read.
+- The one disease link I have signed, NF-κB → chronic myelogenous leukemia, rests on an
+  IκBα super-repressor experiment. That is evidence for the NF-κB complex, not for the
+  p50 (NFKB1) subunit this node is labelled with. The sign-off says so, and relabelling
+  the node is the cleaner fix.
 - This is a slice of a larger curation database. Data licences for NMPPDB and ANPDB are
   unchecked.
 

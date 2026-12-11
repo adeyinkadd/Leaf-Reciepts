@@ -55,7 +55,8 @@ def test_demo_answers_are_stable():
     assert r["Q1"]["tag"] == "VERIFIED" and "28069007" in r["Q1"]["pmids"]
     assert r["Q2"]["tag"] == "DISPUTED"
     assert r["Q3"]["tag"] == "HYPOTHESIS" and r["Q3"]["refused"] is True
-    assert set(r["Q4"]["tags"]) == {"UNASSESSED"}
+    # one signed disease edge, so exactly one Olax path is asserted end to end
+    assert sorted(r["Q4"]["tags"]) == ["UNASSESSED", "UNASSESSED", "VERIFIED"]
     assert r["Q6"]["tags"] == ["REJECTED"]
     assert max(n for _, _, n in r["Q7"]["links"]) == 26
 
@@ -96,7 +97,8 @@ def test_a_path_is_only_as_strong_as_its_weakest_hop(g):
     for p in paths:
         assert p.tag == p.weakest.tag
         assert STRENGTH[p.tag] == min(STRENGTH[h.tag] for h in p.hops)
-        assert not p.as_dict()["asserted"]
+        assert (p.as_dict()["asserted"]
+                == all(h.tag == "VERIFIED" for h in p.hops))
 
 
 def test_free_text_mode_is_off_by_default():

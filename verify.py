@@ -38,6 +38,7 @@ EXPECTED_HUMAN_SIGNED = 27
 EXPECTED_ANCHORS = 26
 EXPECTED_PROPOSED_HYPOTHESES = 106
 EXPECTED_PATHS = 257
+EXPECTED_ASSERTED_PATHS = 1
 AFZELIN, NFKB = "compounds:2", "target:1"
 EXPECTED_AFZELIN_DEPENDENTS = 26
 REJECTED_COMPOUNDS = ("candidate_pool:77", "candidate_pool:78")
@@ -138,9 +139,9 @@ def run_checks(g):
           disease_paths_capped(g))
 
     check("the weakest-hop Cypher query tags all %d paths from a plant exactly as "
-          "the Python rules do; Olax mannii -> Afzelin -> NF-kB reads UNASSESSED and "
-          "none of the %d is all-VERIFIED" % (EXPECTED_PATHS, EXPECTED_PATHS),
-          cypher_weakest_hop(g))
+          "the Python rules do, and exactly %d of them is all-VERIFIED: Olax mannii "
+          "-> Afzelin -> NF-kB -> chronic myelogenous leukemia"
+          % (EXPECTED_PATHS, EXPECTED_ASSERTED_PATHS), cypher_weakest_hop(g))
 
     check("this build runs on %s" % platform.platform(terse=True),
           lambda: (True, "%s %s, python %s"
@@ -377,12 +378,14 @@ def cypher_weakest_hop(g):
     def fn():
         rows = weakest_hop_paths(g)
         bad = disagreements(g, rows)
-        olax = [r for r in rows if r["plant"] == "Olax mannii" and r["target"] == "NF-kB"]
+        asserted = [r for r in rows if r["asserted"]]
         ok = (len(rows) == EXPECTED_PATHS and not bad
-              and not any(r["asserted"] for r in rows)
-              and olax and all((r["plant_hop"], r["target_hop"], r["path_tag"])
-                               == ("VERIFIED", "VERIFIED", "UNASSESSED") for r in olax))
-        return ok, ("%d paths, every hop and path tag agrees, 0 asserted" % len(rows) if ok
+              and len(asserted) == EXPECTED_ASSERTED_PATHS
+              and all(r["plant"] == "Olax mannii" and r["target"] == "NF-kB"
+                      and r["disease"] == "chronic myelogenous leukemia"
+                      for r in asserted))
+        return ok, ("%d paths, every hop and path tag agrees, %d asserted"
+                    % (len(rows), len(asserted)) if ok
                     else "%d paths, disagreements: %s" % (len(rows), bad[:3]))
     return fn
 
