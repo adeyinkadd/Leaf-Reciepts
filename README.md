@@ -63,6 +63,7 @@ serve.py              local web interface: claim checker, paths, colour-coded gr
 verify.py             checks every claim this README makes - 37 of them
 weakest_hop.py        the weakest-hop rule as one Cypher query, run by Relate
 add_evidence.py       one-command curator loop, writes to a throwaway copy
+sign_disease_link.py  signs off a target-to-disease link against a paper
 mcp_server.py         the graph as MCP tools for an assistant
 evidence_graph/       core.py (graph access + tagging), cypher_paths.py, impact.py,
                       questions.py, report.py, llm.py
@@ -283,6 +284,21 @@ Prints the tag on that link before and after, writes the row into the store, and
 it in `data/curator_additions.json`. `--dry-run` shows the effect without writing.
 The source curation database is never touched by anything in this repository.
 
+## Signing off a disease link
+
+```bash
+python sign_disease_link.py --target "NF-kB" --disease "chronic myelogenous leukemia" \
+    --pmid 9531535 --finding "..." --signed-by "your name"
+```
+
+The three target-to-disease edges start unsigned, which is what caps every plant-to-disease
+path at UNASSESSED. This writes the paper and the signer onto the edge and prints every
+path through it before and after. Only an edge carrying both a PMID and a named signer
+reads VERIFIED, in the Python rules and in the Cypher query alike. Like `add_evidence.py`
+it writes to a throwaway copy unless you pass `--in-place`, which also records the
+sign-off in `data/disease_signoffs.csv`; the loader and the browser bundle apply that
+file, so the sign-off survives a rebuild.
+
 ## Free-text mode is experimental
 
 Set `RELATE_AGENT_LLM=1` and plain English is translated into one read-only Cypher query.
@@ -311,7 +327,8 @@ non-zero if any claim has gone stale.
 
 - Three target-to-disease links have no paper behind them, so chains through them stay
   "not assessed". I have not signed them yet; candidates are in
-  [`data/disease_edge_proposals.md`](data/disease_edge_proposals.md).
+  [`data/disease_edge_proposals.md`](data/disease_edge_proposals.md), and
+  `sign_disease_link.py` records a sign-off once the paper has been read.
 - This is a slice of a larger curation database. Data licences for NMPPDB and ANPDB are
   unchecked.
 

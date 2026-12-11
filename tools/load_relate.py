@@ -53,6 +53,12 @@ for e in edges:
         params)
     e_created += 1
 
+# curator sign-offs on target -> disease edges (data/disease_signoffs.csv)
+sys.path.insert(0, HERE)
+from evidence_graph.disease_signoffs import statements as signoff_statements  # noqa: E402
+for cypher, params in signoff_statements():
+    conn.execute(cypher, params)
+
 conn.commit()
 
 live_nodes = list(conn.execute("MATCH (n) RETURN labels(n)[0] AS l, count(n) AS c"))

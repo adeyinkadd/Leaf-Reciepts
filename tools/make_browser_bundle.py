@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
 from evidence_graph import Graph, STRENGTH            # noqa: E402
+from evidence_graph.disease_signoffs import statements as signoff_statements  # noqa: E402
 
 SRC = os.path.join(HERE, "data", "subgraph.json")
 OUT = os.path.join(HERE, "web", "wasm", "bundle.json")
@@ -49,6 +50,7 @@ def statements(data):
         params.update(("p_%s" % k, v) for k, v in p.items())
         stmts.append(["MATCH (a {key: $a}), (b {key: $b}) "
                       "CREATE (a)-[:%s%s]->(b)" % (e["type"], assign), params])
+    stmts += signoff_statements()
     return stmts
 
 

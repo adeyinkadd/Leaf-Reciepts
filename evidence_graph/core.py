@@ -416,11 +416,21 @@ class Graph:
         r = self.q("""MATCH (t:Target)-[r:RELEVANT_TO_DISEASE]->(d:Disease)
                       WHERE t.key=$t AND d.key=$d
                       RETURN r.sourced AS sourced, r.source_evidence_id AS src,
-                             r.source_table AS tbl""",
+                             r.source_table AS tbl, r.signed_pmid AS pmid,
+                             r.signed_by AS verified_by,
+                             r.signed_date AS verification_date,
+                             r.signed_citation AS citation,
+                             r.signed_finding AS key_finding""",
                    {"t": target, "d": disease})
         if not r:
             return Hop("target->disease", target, disease, None, "no edge")
         e = r[0]
+        if e["pmid"] and e["verified_by"]:
+            # only a primary paper with a named signer makes this edge VERIFIED
+            return Hop("target->disease", target, disease, "VERIFIED",
+                       "signed off by %s on %s" % (e["verified_by"],
+                                                   e["verification_date"]),
+                       citations=[e])
         if not e["sourced"]:
             return Hop("target->disease", target, disease, "UNASSESSED",
                        "target-to-disease edge carries no evidence_id (unsourced row "

@@ -63,11 +63,15 @@ CALL {
   END AS target_hop
 }
 
-// hop 3, target -> disease: none of these edges is signed off yet
-OPTIONAL MATCH (t)-[:RELEVANT_TO_DISEASE]->(d:Disease)
+// hop 3, target -> disease: VERIFIED only when a primary paper and a named
+// signer are recorded on the edge itself, otherwise UNASSESSED
+OPTIONAL MATCH (t)-[rd:RELEVANT_TO_DISEASE]->(d:Disease)
 
 WITH s, c, t, d, plant_hop, target_hop,
-     CASE WHEN d IS NULL THEN null ELSE 'UNASSESSED' END AS disease_hop,
+     CASE WHEN d IS NULL THEN null
+          WHEN rd.signed_pmid IS NOT NULL AND rd.signed_by IS NOT NULL
+               THEN 'VERIFIED'
+          ELSE 'UNASSESSED' END AS disease_hop,
      {VERIFIED: 6, DISPUTED: 5, INCONCLUSIVE: 4,
       UNASSESSED: 3, HYPOTHESIS: 2, REJECTED: 1} AS strength
 WITH s, c, t, d, plant_hop, target_hop, disease_hop, strength,

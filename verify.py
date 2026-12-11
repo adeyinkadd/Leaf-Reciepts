@@ -27,6 +27,7 @@ from evidence_graph import Graph, STRENGTH          # noqa: E402
 from evidence_graph import llm, questions, report   # noqa: E402
 from evidence_graph.impact import simulate_rejection  # noqa: E402
 from evidence_graph.cypher_paths import disagreements, weakest_hop_paths  # noqa: E402
+from evidence_graph.disease_signoffs import load as load_disease_signoffs  # noqa: E402
 
 EXPECTED_NODES = {"Compound": 101, "Species": 76, "Target": 75, "Disease": 3,
                   "Evidence": 156, "Claim": 7, "Hypothesis": 106}
@@ -132,7 +133,8 @@ def run_checks(g):
 
     check("no hypothesis is built on a rejected compound", no_rejected_basis(g))
 
-    check("every plant-to-disease path is capped by its unsourced disease hop",
+    check("every plant-to-disease path through an unsigned disease edge is capped "
+          "at UNASSESSED, and only signed-off disease edges read VERIFIED",
           disease_paths_capped(g))
 
     check("the weakest-hop Cypher query tags all %d paths from a plant exactly as "
@@ -389,14 +391,18 @@ def disease_paths_capped(g):
     def fn():
         unsourced = count(g, "MATCH ()-[r:RELEVANT_TO_DISEASE]->() WHERE r.sourced = 0 "
                              "RETURN count(r) AS c")
+        signed = count(g, "MATCH ()-[r:RELEVANT_TO_DISEASE]->() "
+                          "WHERE r.signed_pmid IS NOT NULL AND r.signed_by IS NOT NULL "
+                          "RETURN count(r) AS c")
         tags = set()
         for s in g.list_nodes("Species"):
             for p in g.paths_from(s["key"]):
-                if len(p.labels) == 4:
+                if len(p.labels) == 4 and p.hops[-1].tag != "VERIFIED":
                     tags.add(p.tag)
-        return (tags <= {"UNASSESSED"} and unsourced == 3,
-                "%d unsourced disease edges; 4-hop path tags: %s"
-                % (unsourced, sorted(tags) or "none"))
+        return (tags <= {"UNASSESSED"} and unsourced == 3
+                and signed == len(load_disease_signoffs()),
+                "%d unsourced disease edges, %d signed off; paths through an unsigned "
+                "disease edge: %s" % (unsourced, signed, sorted(tags) or "none"))
     return fn
 
 

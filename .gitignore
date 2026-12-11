@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 data/curator_additions.json
 dist/
+data/nigerian_kg.demo.rl*

@@ -76,3 +76,26 @@ def test_query_file_is_read_only():
     q = weakest_hop_query().lower()
     for verb in ("create ", "merge ", "delete ", "set ", "remove ", "detach "):
         assert verb not in q
+
+
+def test_signing_a_disease_link_completes_the_olax_path(tmp_path):
+    """A disease sign-off on a copy of the store turns the Olax mannii -> Afzelin ->
+    NF-kB -> CML path VERIFIED, and Python and Cypher still agree on every path."""
+    import relate
+    from evidence_graph.disease_signoffs import SET_SIGNOFF
+    store = tmp_path / "copy.rl"
+    shutil.copy(os.path.join(HERE, "data", "nigerian_kg.rl"), store)
+    conn = relate.connect(str(store))
+    conn.execute(SET_SIGNOFF, {"target_key": "target:1", "disease_key": "disease:3",
+                               "pmid": "9531535", "citation": "test",
+                               "finding": "test", "signed_by": "test",
+                               "signed_date": "2026-12-11"})
+    conn.commit()
+    conn.close()
+    with Graph(str(store)) as g2:
+        rows = weakest_hop_paths(g2)
+        assert disagreements(g2, rows) == []
+        olax = [r for r in rows if r["plant"] == "Olax mannii"
+                and r["disease_key"] == "disease:3"]
+        assert olax and all(r["path_tag"] == "VERIFIED" and r["asserted"] for r in olax)
+        assert g2.hop_target_disease("target:1", "disease:2").tag == "UNASSESSED"
